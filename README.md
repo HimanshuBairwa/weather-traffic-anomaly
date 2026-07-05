@@ -1,5 +1,7 @@
 # Weather-Aware Traffic Anomaly Detection System
 
+https://github.com/user-attachments/assets/56e94808-5c9f-4b7d-b211-04d644230c7b
+
 A multi-modal computer-vision pipeline that detects traffic anomalies in highway surveillance video and adjusts the risk assessment based on automatically-classified weather conditions (fog, rain, snow, sandstorm, haze, clear).
 
 ## Features
