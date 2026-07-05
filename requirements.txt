@@ -1,0 +1,17 @@
+torch
+torchvision
+opencv-python
+numpy
+matplotlib
+seaborn
+scikit-learn
+ultralytics
+timm
+lightgbm
+catboost
+shap
+hdbscan
+scipy
+pillow
+kaggle
+PyYAML
