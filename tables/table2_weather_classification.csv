@@ -1,0 +1,7 @@
+Configuration,Class,Support (n),Precision,Recall,F1-Score,Accuracy,Macro-F1,Cohen κ
+P2 Baseline (4-Cls DAWN),All Adverse Avg,206 val,—,—,—,0.8447,0.8100,—
+Snapshot Ensemble (5-Cls),Clear,50,0.9250,0.9800,0.9510,0.8828,0.8817,0.8527
+Snapshot Ensemble (5-Cls),Fog (fog+haze+mist),60,0.8360,0.7670,0.8000,0.8828,0.8817,0.8527
+Snapshot Ensemble (5-Cls),Rain,40,0.7330,0.8250,0.7760,0.8828,0.8817,0.8527
+Snapshot Ensemble (5-Cls),Sand / Dust,65,0.9670,0.8920,0.9280,0.8828,0.8817,0.8527
+Snapshot Ensemble (5-Cls),Snow,41,0.9300,0.9760,0.9520,0.8828,0.8817,0.8527

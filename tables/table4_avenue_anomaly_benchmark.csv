@@ -1,0 +1,14 @@
+Model ID,Configuration,Eval Unit,AUC-ROC,Best F1,Sep. Ratio,Methodological Notes
+U1: 2D-PCA Ensemble,Z+IsoFor+AE (var=0.95->2D),Video (N=37),0.5000,0.7241,1.0x,2D PCA projection collapse + flat filename collision
+U5: Stat. Z-Score,24D -> 10D Standardized,Video (N=37),0.8125,—,2.77x (norm),Normalized score: Normal 0.109 vs Anomaly 0.302
+U2: Isolation Forest,300 Trees (c=0.05),Video (N=37),0.7262,—,1.51x,Normal 0.315 vs Anomaly 0.476
+U3: Local Outlier Factor,Novelty LOF (k=5),Video (N=37),0.7589,—,4.63x,Normal 0.040 vs Anomaly 0.185
+U6: Skip-Autoencoder*,10D -> 48 -> 6D (+bypass),Video (N=37),1.0000,—,308.7x (MSE),Raw MSE Normal 0.00554 vs Anomaly 1.70997 (n=16 train fit)
+U4: Unsup. Ensemble,Weighted (Z/IF/LOF/AE),Video (N=37),0.8006,0.7907,—,"Weights: Z=0.241, IF=0.174, LOF=0.200, AE=0.385"
+T1: TempAE (OneCycle),"Temporal AE (2L, d=48)",Video (N=37),0.9643,0.9268,7.58x,Normal 0.0662 vs Anomaly 0.5017; best sequence checkpoint
+C1: P5 + OneCycle,w_P5=0.393 + w_T=0.607,Video (N=37),0.8899,0.8649,—,Peak combined space-time benchmark
+T2: TempAE (Cosine)†,CosineAnnealingLR (400ep),Video (N=37),0.7946,0.8261,3.37x,Normal 0.1011 vs Anomaly 0.3404 (retained checkpoint)
+C2: P5 + Cosine†,w_P5=0.505 + w_T=0.495,Video (N=37),0.8065,0.8000,—,Saved combined configuration
+Threshold Transfer,"Normal μ + {1,2,2.5}σ",Video (N=37),0.8065,0.7500,—,"Contingency Normal [12,3,1,0] vs Anomaly [6,6,2,7]"
+F1: Raw Flow Fallback,model=None mean magnitude,Video (N=37),0.8065,0.8444,1.10x,"Triggered by PosEnc [32,64] vs [256,64] RuntimeError"
+F2: Window Fallback,skip=2 (tr) vs skip=1 (te),"Window (5,795)",0.6306,—,—,"1,749 normal vs 4,046 test windows (.mat GT unreferenced)"

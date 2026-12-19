@@ -1,0 +1,1410 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[centertags]{amsmath}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{bm}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black
+}
+
+% Uniform US Letter portrait float tuning (top-aligned float pages, zero centered voids)
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{4}
+\setlength{\textfloatsep}{7pt plus 2pt minus 1pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 1pt}
+\setlength{\floatsep}{6pt plus 2pt minus 1pt}
+\setlength{\dblfloatsep}{7pt plus 2pt minus 1pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt plus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{8pt plus 2pt}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\newcounter{ieeealg}
+\providecommand{\theHieeealg}{}
+\renewcommand{\theHieeealg}{ieeealg.\arabic{ieeealg}}
+\newenvironment{ieeealgo}[2]{%
+  \begin{table}[!t]%
+  \refstepcounter{ieeealg}%
+  \label{#2}%
+  \footnotesize
+  \setlength{\parindent}{0pt}%
+  \noindent\rule{\columnwidth}{1.0pt}\par\vspace{2pt}%
+  \noindent\textbf{Algorithm~\theieeealg:} #1\par\vspace{1.5pt}%
+  \noindent\rule{\columnwidth}{0.5pt}\par\vspace{3pt}%
+  \raggedright
+  \linespread{1.05}\selectfont
+}{%
+  \par\vspace{2pt}\noindent\rule{\columnwidth}{1.0pt}%
+  \end{table}%
+}
+
+\newcommand{\tabnote}[1]{\vspace{2pt}\parbox{\linewidth}{\raggedright\scriptsize #1}}
+
+\begin{document}
+
+\title{Execution-State Failure Modes in Multimodal Traffic Anomaly Pipelines: Formal Theory, Forensic Audit, Controlled Simulations, and Six-Gate Verification Protocol}
+
+\author{Anonymous Authors%
+\thanks{Archival methodological audit, formal mathematical analysis, and controlled computational study of an executed multi-corpus traffic anomaly detection notebook (\texttt{Weather\_Anomaly\_Traffic\_Analysis (2).ipynb}; SHA-256 prefix \texttt{aa8d5633}, $103$ cells, $19{,}328$ source lines, $58$ embedded output images, $103{,}310$ stdout characters). All reported metrics were recomputed from verbatim source code, executed telemetry, extracted imagery, and reproducible simulations. No live credentials appear anywhere in this manuscript.}}
+
+\markboth{IEEE Transactions on Intelligent Transportation Systems}%
+{Execution-State Failure Modes in Multimodal Traffic Anomaly Pipelines}
+
+\maketitle
+
+\begin{abstract}
+Multimodal intelligent transportation systems (ITS) pipelines increasingly combine weather classifiers, object detectors, dense optical flow, sequence autoencoders, stacked tabular learners, and post-hoc explainers inside interactive computational notebooks. When execution histories turn mutable and non-linear, aggregate headline metrics---accuracy, Macro-F1, clip-level ROC-AUC, or total SHAP share---decouple silently from deployable generalization. We develop a formal execution-state framework, six theorems with complete proofs, controlled Monte Carlo simulations, and an end-to-end forensic audit of an executed weather-aware traffic anomaly pipeline spanning BDD100K, DAWN, WSDOT Interstate-5 CCTV ($N=254$), and CUHK Avenue ($N=37$), alongside two corpora dropped silently after HTTP~403 errors. Beyond previously visible defects, source-level inspection exposes entropy-weighted adverse scoring coupled to double-inverse class reweighting, an empty-group fallback literal forcing a constant $\times 1.044$ highway multiplier, an internal 15\% validation split pushing \texttt{MLPClassifier} to $p/n_{\mathrm{tr}}=1.227$, and $5\times 10=50$ \texttt{BatchNorm1d}-training Monte Carlo passes logged as $30$. Controlled experiments confirm LayerNorm scale erasure ($0$ vs. $4.26$ with bias; skip-to-encoder gradient ratio $0.82$--$0.84$), $170.4^\circ$ arithmetic angle error at the $0/2\pi$ seam, double-descent explosion ($7.097$ vs. $0.303$ with Ridge), GBDT in-sample optimism ($R^2_{\mathrm{tr}}=0.9999$ vs. $R^2_{\mathrm{CV}}=0.298$; $57.0\%$ noise-feature importance), exact ordinal Pareto degradation ($\mathrm{FDR}_3=87.0\%$, $|\Delta y|\ge 2$ at $22.0\%$), window pseudo-replication ($\mathrm{DEFF}=39.9$ at $\mathrm{ICC}=0.25$), and severe power deficits requiring $N^*=175$ Avenue clips ($r=0.5$) and $N^*=637$--$2{,}159$ highway clips. We release a six-gate CI-asserted verification protocol, powered $2\times 2$ ablation design, and REFORMS-aligned ITS Model Info Sheet.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Video anomaly detection, intelligent transportation systems, reproducibility, data leakage, shortcut learning, ordinal risk calibration, autoencoder bottlenecks, statistical power, computational notebooks.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{R}{oadside} intelligent transportation systems (ITS) rely on multimodal perception chains to flag congestion shocks, stalled vehicles, and hazardous weather interactions before secondary collisions occur~\cite{chan2008,ando2022,zhou2023,ji2024}. Modern research prototypes routinely assemble pretrained convolutional weather encoders, anchor-free object detectors, multi-object trackers, Eulerian optical-flow extractors, transformer sequence autoencoders, gradient-boosted risk stackers, and post-hoc attribution tools inside a single interactive notebook. While that workflow accelerates exploratory engineering, it introduces an architectural hazard that static accuracy tables conceal: \emph{execution-state failure modes}. Unlike crashing exceptions, execution-state failures allow every cell to terminate cleanly while silently altering what tensors represent, which checkpoint reaches disk, whether a bottleneck actually compresses its input, or whether test observations leak into preprocessing, ensemble weighting, and attribution plots.
+
+Empirical studies of scientific computing confirm that this risk is systemic rather than anecdotal. Pimentel \textit{et al.}~\cite{pimentel2019} found that fewer than a quarter of executable public Jupyter notebooks reproduced identical outputs upon clean top-to-bottom re-execution, and Chattopadhyay \textit{et al.}~\cite{chattopadhyay2020chi} documented state management, hidden overwrites, and environment drift as primary practitioner pain points. In machine learning specifically, Sculley \textit{et al.}~\cite{sculley2015} cataloged silent technical debt from entangled pipelines and undeclared consumers, Kaufman \textit{et al.}~\cite{kaufman2012} formalized data leakage in predictive modeling, and Kapoor and Narayanan~\cite{kapoor2023} traced reproducibility collapses across $294$ scientific papers spanning $17$ disciplines. Yet existing checklists rarely bridge software-level failure mechanisms in multi-stage video pipelines to the \emph{exact algebraic bounds} that govern how severely each defect distorts reported metrics, feature attributions, and statistical power.
+
+This paper addresses that gap by combining formal analysis, controlled numerical experiments, and an exhaustive forensic audit of a real, fully executed multimodal traffic anomaly pipeline spanning $103$ cells, $19{,}328$ source lines, $58$ embedded output images, and $103{,}310$ characters of printed telemetry. Rather than treating the audited artifact as a sequence of isolated coding mistakes, we formalize it as a canonical laboratory for recurring multimodal ITS pathologies. Every quantitative claim is tested against raw executed code, closed-form finite-sample bounds, and reproducible simulations, while negative findings, null comparisons, and unrecovered lineage gaps remain foregrounded as primary scientific outputs~\cite{lipton2019}.
+
+Four testable research questions organize the investigation:
+\begin{enumerate}
+  \item \textbf{RQ1 (Provenance, Weighting, and Shift):} Do the acquired corpora and preprocessing rules support unconfounded weather recognition and cross-domain transfer, or do acquisition failures, filename filters, double-inverse reweighting, and domain-origin shortcuts dictate apparent accuracy?
+  \item \textbf{RQ2 (Bottlenecks, Kinematics, and State Integrity):} Do the implemented spatial and temporal autoencoders enforce rank-contracting compression, do kinematic descriptors obey physical invariance, and how severely do schedule overwrites, cache collisions, and \texttt{strict=False} deserialization distort anomaly rankings?
+  \item \textbf{RQ3 (Capacity, Confounding, and Ordinal Cost):} When weather embeddings expand tabular dimensionality from $82$ to $211$ at $N=254$, how much of the reported gain reflects weather signal versus class-balancing shifts, duplicate base learners, internal validation splits, or classical double-descent variance?
+  \item \textbf{RQ4 (Explainability, Calibration, and Benchmark Power):} Do post-hoc TreeSHAP shares, GradCAM++ plates, and Monte Carlo dropout entropies reflect reliable risk cues, and do existing clip-level sample sizes ($N=37$, $N=254$) provide adequate statistical power to separate competing pipelines?
+\end{enumerate}
+
+The paper makes five archival contributions:
+\begin{enumerate}
+  \item \textbf{Formal Execution-State Model and Invariants:} We model mutable notebook pipelines as directed execution hypergraphs $\mathcal{G}=(\mathcal{V},\mathcal{E},\Sigma)$ (Definition~1) and specify six machine-checkable reliability invariants $\mathcal{I}_1$--$\mathcal{I}_6$ (Definition~2) that map directly to automated continuous-integration (CI) assertions.
+  \item \textbf{Complete Forensic Audit and Newly Uncovered Source Defects:} We trace $18$ verified defects (\textbf{B1}--\textbf{B18}) across data ingestion, weather training, tracking, optical flow, autoencoder design, risk stacking, explainability, and live demos, mapping each onto both Kapoor and Narayanan's leakage taxonomy~\cite{kapoor2023} and the REFORMS reporting standard~\cite{kapoor2024reforms}. Five defects uncovered only by verbatim re-auditing---entropy-weighted $s_{\mathrm{adv}}$, double-inverse weather reweighting, hardcoded empty-group fallback literals producing a uniform $\times 1.044$ scale, \texttt{MLPClassifier} internal validation shrinking $n_{\mathrm{tr}}$ to $172$, and $5\times 10=50$ \texttt{BatchNorm1d}-training MC passes logged as $30$---illustrate why prose summaries cannot substitute for line-level code forensics.
+  \item \textbf{Six Theorems, Three Corollaries, and Complete Proofs:} We prove exact boundary conditions governing LayerNorm-constrained linear skip bypasses and gradient short-circuits (Theorem~1), normalization shift erasure, optical-blur sign inversion, von Mises $0/2\pi$ seam bias, and asynchronous pairing errors (Theorem~2), double-descent interpolation variance, GBDT optimism, and confounded ablation decomposition (Theorem~3), the Macro-F1 versus ordinal-cost paradox and CORAL monotonicity (Theorem~4, Corollary~4.1), partial cache-collision AUC ceilings, window-level design effects, and base-rate $F_1$ traps (Theorem~5, Corollaries~5.1--5.2), and minimum sample-size floors $N^*$ for correlated ROC and accuracy comparisons (Theorem~6).
+  \item \textbf{Controlled Computational Experiments and Visual Forensics:} Six reproducible experiments ($100$--$200$ Monte Carlo seeds, $120{,}000$-draw Bayes decision frontiers, and exact dynamic-programming Mann--Whitney $U$ distributions) confirm every algebraic bound numerically alongside extracted visual evidence of nighttime hood-glare shortcuts, Laplacian-variance sign inversion, and an intra-clip \texttt{I-5 SR 516} camera splice tear at $t=0$.
+  \item \textbf{Six-Gate Verification Protocol and Multi-Site Benchmark Design:} We deliver an executable CI gate specification, a powered $2\times 2$ factorial ablation matrix with exact required sample sizes per contrast, a REFORMS-aligned ITS Model Info Sheet, and a concrete deployment roadmap for agency-grade highway video analytics.
+\end{enumerate}
+
+The remainder of the manuscript proceeds as follows. Section~II synthesizes four literatures spanning ITS anomaly detection, adverse-weather shortcut learning, reproducibility/notebook engineering, and ordinal calibration/explainability. Section~III presents the formal execution-state framework, statistical conventions, corpus provenance, and visual forensics. Section~IV documents the audited architecture and verbatim source defects. Section~V proves Theorems~1--6 and Corollaries~4.1--5.2 with controlled simulation validations. Section~VI reports the complete empirical re-evaluation, exact dynamic-programming $p$-values, cluster-adjusted effective sample sizes, and statistical power. Section~VII synthesizes surviving signal, the \textbf{B1}--\textbf{B18} taxonomy, broader ITS implications, and threats to validity. Section~VIII details the six-gate CI protocol, powered ablation design, Model Info Sheet, and multi-site agency blueprint. Section~IX concludes. Raw notebook cell indices, dependency conflicts, and compute provenance are isolated inside the Appendix crosswalk.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig1_Pipeline_Architecture.pdf}
+\caption{End-to-end audited multimodal traffic anomaly detection architecture. Real cropped thumbnails (Column~I) feed four modality encoders with explicit bottleneck trapezoids and tensor dimensions (Column~II), fusing into either the $82\mathrm{D}$ baseline or $211\mathrm{D}$ weather-augmented matrix alongside unsupervised anomaly detectors (Column~III) before 5-fold stacked risk classification, TreeSHAP/GradCAM++ explainability, and cross-domain CUHK Avenue evaluation (Column~IV). Badges \textbf{F1}--\textbf{F6} localize verified defects along the dataflow.}
+\label{fig:arch}
+\end{figure*}
+
+\section{Related Work and Taxonomy Alignment}
+
+Evaluating a multimodal traffic anomaly pipeline rigorously requires situating its design and defects across four intersecting research communities: video and traffic anomaly benchmarks, adverse-weather robustness and shortcut learning, machine learning reproducibility and notebook engineering, and calibration, ordinal risk, and post-hoc explainability.
+
+\subsection{Traffic and Video Anomaly Detection Benchmarks}
+
+Modern roadside traffic anomaly analysis began with Chan and Vasconcelos~\cite{chan2005,chan2005ivs,chan2008}, who released the $254$-clip WSDOT Interstate-5 Seattle archive annotated strictly for free-flowing, medium, and heavy congestion via generative dynamic textures rather than crash incidents. In general surveillance video anomaly detection (VAD), Lu \textit{et al.}~\cite{lu2013} introduced CUHK Avenue ($16$ normal training videos, $21$ testing videos, and $21$ pixel-level \texttt{.mat} abnormality masks), while Luo \textit{et al.}~\cite{luo2017srnn} expanded multi-scene evaluation with ShanghaiTech ($13$ scenes, $437$ clips). Subsequent deep VAD architectures established canonical \emph{frame-level} ROC-AUC benchmarks using strict normal-only training and official pixel/frame masks: Hasan \textit{et al.}~\cite{hasan2016} achieved $70.2\%$ on Avenue with convolutional temporal autoencoders, Liu \textit{et al.}~\cite{liu2018} reached $85.1\%$ via optical-flow-constrained future-frame prediction, Gong \textit{et al.}~\cite{gong2019} reached $83.3\%$ using memory-augmented bottlenecks (MemAE), and Park \textit{et al.}~\cite{park2020mnad} further refined memory-guided normality (MNAD). Weakly supervised benchmarks including UCF-Crime~\cite{sultani2018} and RTFM~\cite{tian2021rtfm} explicitly separate video-level multiple-instance training from dense frame-level test evaluation, whereas UBnormal~\cite{acsintoae2022} introduced supervised open-set anomalies with pixel-level ground truth across $29$ scenes.
+
+Within driving and roadside ITS specifically, Yao \textit{et al.}~\cite{yao2023dota} released DoTA ($4{,}677$ driving videos with temporal and spatial anomaly labels across $18$ collision classes), establishing rigorous frame-level and spatio-temporal localization metrics. Ramachandra \textit{et al.}~\cite{ramachandra2022} surveyed single-scene VAD systematically and emphasized that incompatible evaluation protocols---clip-level versus frame-level versus region-level AUC, or overlapping windows treated as independent samples---render naive cross-paper rankings invalid. On stabilization and false-alarm control, Ando and Kindo~\cite{ando2022} computed ego-motion-compensated optical flow from moving platforms, Zhou \textit{et al.}~\cite{zhou2023} suppressed false crash alarms inside congested queues using appearance-motion fusion, and Ji \textit{et al.}~\cite{ji2024} proposed a dual-stream anomaly network on real-world incident footage. Table~\ref{tab:lit_compat} contrasts $15$ peer-reviewed baselines against the audited pipeline, clarifying why clip-level Avenue AUC ($N=37$) cannot be compared directly against frame-level masked SOTA ($15{,}324$ frames).
+
+\begin{table*}[!t]
+\centering
+\caption{Peer-Reviewed Literature Provenance, Evaluation Granularity, and Protocol Compatibility}
+\label{tab:lit_compat}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}L{2.35cm}L{1.85cm}L{2.35cm}L{2.15cm}L{2.25cm}Y@{}}
+\toprule
+Reference & Venue / Year & Primary Corpus & Ground-Truth Unit & Evaluation Metric & Compatibility to Audited Pipeline \\
+\midrule
+Chan \& Vasconcelos~\cite{chan2005,chan2008} & CVPR 2005 / TPAMI 2008 & WSDOT I-5 ($254$ clips) & 3-level congestion (L/M/H) & Clip classification acc. & Same video archive; audited task substitutes unsupervised pseudo-tiers. \\
+Lu \textit{et al.}~\cite{lu2013} & ICCV 2013 & CUHK Avenue ($37$ clips) & Frame/pixel \texttt{.mat} masks & Frame-level ROC-AUC & Audited run omits \texttt{.mat} masks; reports clip-level AUC ($N=37$). \\
+Hasan \textit{et al.}~\cite{hasan2016} & CVPR 2016 & Avenue, Ped1/2 & Frame-level masks & AUC $=70.2\%$ (Avenue) & Frame-level AE baseline; incompatible with clip-level $U/336$. \\
+Luo \textit{et al.}~\cite{luo2017srnn} & ICCV 2017 & ShanghaiTech ($437$ clips) & Frame-level masks & Frame-level ROC-AUC & Multi-scene CCTV standard absent from audited pipeline. \\
+Liu \textit{et al.}~\cite{liu2018} & CVPR 2018 & Avenue, Ped2, SHTech & Frame-level masks & AUC $=85.1\%$ (Avenue) & Flow-guided prediction; strict normal-only train and mask eval. \\
+Sultani \textit{et al.}~\cite{sultani2018} & CVPR 2018 & UCF-Crime ($1{,}900$ vids) & Weak video + frame labels & Frame-level ROC-AUC & Cleanly separates weak MIL supervision from frame localization. \\
+Gong \textit{et al.}~\cite{gong2019} & ICCV 2019 & Avenue, Ped2, SHTech & Frame-level masks & AUC $=83.3\%$ (Avenue) & Memory-gated bottleneck blocks bypass; contrasts w/ \texttt{skip\_proj}. \\
+Park \textit{et al.}~\cite{park2020mnad} & CVPR 2020 & Ped2, Avenue, SHTech & Frame-level masks & Frame-level ROC-AUC & Memory normality updates prevent identity memorization. \\
+Tian \textit{et al.}~\cite{tian2021rtfm} & ICCV 2021 & UCF-Crime, SHTech & Weak video + frame masks & Frame-level AUC / AP & Explicit feature-magnitude separation under MIL ranking. \\
+Acsintoae \textit{et al.}~\cite{acsintoae2022} & CVPR 2022 & UBnormal ($29$ scenes) & Pixel/frame open-set GT & Frame-level AUC / AP & Controlled synthetic open-set anomalies with exact pixel masks. \\
+Ramachandra \textit{et al.}~\cite{ramachandra2022} & TPAMI 2022 & Single-scene VAD survey & Frame / region / track & Unified VAD metrics & Flags unit mismatch and correlation violations across VAD papers. \\
+Yao \textit{et al.}~\cite{yao2023dota} & TPAMI 2023 & DoTA ($4{,}677$ vids) & Spatio-temporal crash GT & Frame AUC / STAUC & Modern driving-anomaly benchmark w/ $18$ anomaly taxonomies. \\
+Hassaballah \textit{et al.}~\cite{hassaballah2021} & IEEE T-ITS 2021 & DAWN ($1{,}000+$ imgs) & Vehicle bounding boxes & mAP / MOTA & Same DAWN source; audited pipeline discards all YOLO boxes. \\
+Ando \& Kindo~\cite{ando2022} & IEEE T-ITS 2022 & On-board vehicle video & Stabilized flow fields & Ego-compensated flow & Moving-camera optics; WSDOT feed is fixed overhead ($10$\,Hz). \\
+Zhou \textit{et al.}~\cite{zhou2023}; Ji \textit{et al.}~\cite{ji2024} & IEEE T-ITS 2023/24 & Crash / incident CCTV & Manual incident labels & Crash F1 / AUC & Supervised crash GT and clean splits; absent in WSDOT pseudo-tiers. \\
+\textbf{Audited Pipeline} & This Audit & BDD, DAWN, I-5, Avenue & Pseudo-tiers; clip binary & Mixed ($N=254, 37$) & Not comparable to masked frame-level SOTA; re-evaluated w/ CIs. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Adverse Weather, Domain Shift, and Shortcut Learning}
+
+For weather perception, Kenk and Hassaballah~\cite{kenk2020} and Hassaballah \textit{et al.}~\cite{hassaballah2021} compiled DAWN from web-collected road scenes across fog, haze, mist, rain, sandstorm, and snow, annotating $1{,}027$ images with vehicle bounding boxes. Yu \textit{et al.}~\cite{yu2020} released BDD100K with structured JSON weather, scene, and time-of-day metadata recorded from vehicle-mounted dashcams, whereas Sakaridis \textit{et al.}~\cite{sakaridis2021acdc} constructed ACDC with matched clear-versus-adverse driving correspondences specifically to isolate weather appearance from camera viewpoint and geographic shift. Mixing web-scraped storm images with dashcam ``clear'' images violates the covariate-shift assumption studied by Shimodaira~\cite{shimodaira2000} and enlarges the $\mathcal{H}\Delta\mathcal{H}$-divergence bound of Ben-David \textit{et al.}~\cite{bendavid2010}, encouraging deep classifiers to rely on acquisition-source cues rather than meteorological physics---the canonical \emph{shortcut learning} mechanism synthesized by Geirhos \textit{et al.}~\cite{geirhos2020}. Oakden-Rayner \textit{et al.}~\cite{oakdenrayner2020} demonstrated an analogous \emph{hidden stratification} failure in safety-critical medical imaging, where high aggregate validation accuracy masks catastrophic subgroup collapse. For visual verification of shortcuts, Grad-CAM++~\cite{chattopadhay2018} highlights class-discriminative spatial regions, yet Adebayo \textit{et al.}~\cite{adebayo2018} cautioned that saliency maps require explicit sanity checks (and, as demonstrated below, must never be sampled from training splits). On tracking, replacing heuristic Euclidean matching with motion-aware association such as SORT~\cite{bewley2016}, DeepSORT~\cite{wojke2017}, or ByteTrack~\cite{zhang2022bytetrack} is essential to preserve identity continuity across occlusions.
+
+\subsection{ML Reproducibility, Data Leakage, and Computational Notebooks}
+
+Foundational audits of machine learning methodology converge on two recurring failure families: \emph{validation contamination} and \emph{execution-state fragility}. Varma and Simon~\cite{varma2006} proved that tuning hyperparameters or early-stopping thresholds on cross-validation folds without a nested outer loop injects substantial optimistic bias even on pure-noise datasets, a selection-bias mechanism further analyzed by Cawley and Talbot~\cite{cawley2010}. Kaufman \textit{et al.}~\cite{kaufman2012} formalized data leakage via target proxies, preprocessing contamination, and improper temporal partitioning. Sculley \textit{et al.}~\cite{sculley2015} characterized pipeline jungles, undeclared artifact consumers, and configuration drift as ``hidden technical debt'' that erodes reliability invisibly. In interactive environments, Pimentel \textit{et al.}~\cite{pimentel2019} analyzed $1.4$ million Jupyter notebooks and showed that hidden state, out-of-order execution, and missing dependency locks dominate reproducibility failures; Chattopadhyay \textit{et al.}~\cite{chattopadhyay2020chi} cataloged nine structural pain points including silent overwrites and stale visual outputs. Responding to these crises, Pineau \textit{et al.}~\cite{pineau2021} institutionalized the NeurIPS Reproducibility Checklist, Kapoor and Narayanan~\cite{kapoor2023} mapped eight leakage classes across $294$ papers, and the REFORMS consortium~\cite{kapoor2024reforms} codified consensus reporting standards across $32$ checklist items spanning study design, data leakage, metrics, uncertainty, and code availability. Table~\ref{tab:kapoor_map} aligns every defect discovered in our audit directly against both~\cite{kapoor2023} and~\cite{kapoor2024reforms}.
+
+\begin{table*}[!t]
+\centering
+\caption{Alignment of Audited Pipeline Defects to Kapoor and Narayanan~\cite{kapoor2023} and REFORMS~\cite{kapoor2024reforms} Standards}
+\label{tab:kapoor_map}
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}L{2.35cm}C{0.95cm}Y@{\hspace{10pt}}L{2.35cm}C{0.95cm}Y@{}}
+\toprule
+Leakage / Standard~\cite{kapoor2023,kapoor2024reforms} & Status & Observed Pipeline Instance (Defect ID) & Leakage / Standard~\cite{kapoor2023,kapoor2024reforms} & Status & Observed Pipeline Instance (Defect ID) \\
+\midrule
+1. No clean train/test split & Present & Avenue flat-dir cache copied tr \texttt{01..16} into te \texttt{01..16} ($76.2\%$ dup.); Skip-AE in-sample (\textbf{B8}, \textbf{B9}). & 5. Illegitimate / proxy cues & Present & BDD100K dashcam origin proxies ``clear''; pseudo-tiers from input encoders; acausal $r_{\mathrm{pct}}$ (\textbf{B4}, \textbf{B11}). \\
+2. Preprocessing on full data & Present & Pre-CV scalers, PCA ($1280{\to}128$, $45{\to}2$), and \texttt{va\_i} early stopping in LightGBM (\textbf{B12}). & 6. Temporal autocorrelation & Present & Consecutive Aug~5--6 clips and overlapping $16$-frame windows ($s=4$) split ungrouped (\textbf{B12}). \\
+3. Feature/weight test tuning & Present & Avenue test-label AUC weights ($w_Z, w_{\mathrm{IF}}, w_{\mathrm{LOF}}, w_{\mathrm{AE}}$) applied to both Avenue and HW (\textbf{B11}). & 7. Non-independent samples & Present & Window-level AUC ($n=5{,}795$) treats correlated windows from $37$ clips as i.i.d. ($\mathrm{DEFF}=39.9$; \textbf{B11}). \\
+4. Duplicate cross-split rows & Present & Naive DAWN substring match (\texttt{storm}) duplicated $1{,}027{\to}1{,}682$ ($+63.8\%$; \textbf{B3}). & 8. Distribution / unit shift & Present & Web DAWN vs. dashcam BDD; stride $2{:}1$ mismatch; zero-shot I-5 overcast collapse (\textbf{B4}, \textbf{B15}). \\
+REFORMS: Exact reporting & Violated & MC logged $30$ vs. $50$ executed passes; \texttt{210D} typo; stale \texttt{0.964/0.927} JSON fallbacks (\textbf{B15}, \textbf{B18}). & REFORMS: Class / power & Violated & Double-inv. weather wts; hardcoded \texttt{p50\_c=0.2} ($\times 1.044$); $N=37/254$ underpowered (\textbf{B16}, \textbf{B17}). \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Capacity, Calibration, Ordinal Risk, and Explainability}
+
+Classical risk analysis predicts severe variance spikes whenever unregularized predictors cross the interpolation boundary $p/n_{\mathrm{tr}}=1$, formalized across double-descent regimes by Belkin \textit{et al.}~\cite{belkin2019} and Hastie \textit{et al.}~\cite{hastie2022}. For imbalanced classification, Saito and Rehmsmeier~\cite{saito2015} and Chicco and Jurman~\cite{chicco2020} demonstrated that accuracy and $F_1$ can mask poor specificity or base-rate inflation, motivating precision-recall curves, Matthews correlation~\cite{gorodkin2004}, and proper ordinal metrics including linear $\mathrm{MAE}_{\mathrm{ord}}$, quadratic $\mathrm{MSE}_{\mathrm{ord}}$, and quadratic-weighted kappa $\kappa_q$ (equivalent to the intraclass correlation coefficient~\cite{cohen1960,fleiss1973}). When classes carry an intrinsic severity order (\texttt{LOW} $<$ \texttt{MED} $<$ \texttt{HIGH} $<$ \texttt{CRIT}), nominal inverse-prior reweighting breaks monotonicity; rank-consistent ordinal heads such as CORAL~\cite{cao2020} and CORN~\cite{shi2023corn} enforce ordered cumulative probabilities. For uncertainty estimation, Gal and Ghahramani~\cite{gal2016} framed test-time dropout as approximate Bayesian inference---requiring normalization layers such as BatchNorm (unlike LayerNorm~\cite{ba2016ln}) to remain locked in evaluation mode---and Guo \textit{et al.}~\cite{guo2017} showed that modern neural networks require post-hoc temperature scaling to calibrate probabilities. Finally, small-sample inference demands exact Clopper--Pearson~\cite{clopper1934} or Wilson~\cite{wilson1927} binomial intervals, Hanley--McNeil~\cite{hanley1982} or correlated DeLong~\cite{delong1988} ROC tests, Kish design-effect adjustments~\cite{kish1965} for clustered windows, and explicit minimum detectable effects / sample-size calculations~\cite{obuchowski1997,button2013}.
+
+\section{Formal Execution-State Framework, Audit Methodology, and Corpus Forensics}
+
+To lift forensic auditing beyond ad hoc debugging, we first formalize interactive notebook pipelines as mutable execution hypergraphs and define six machine-checkable reliability invariants. We then detail our statistical inference protocol, multi-corpus provenance audit, and visual forensics.
+
+\subsection{Formal Execution-State Model and Invariants}
+
+\begin{definition}[Mutable Execution-State Hypergraph]
+An executed pipeline is a triple $\mathcal{G}=(\mathcal{V},\mathcal{E},\Sigma)$, where $\mathcal{V}=\{v_1,\dots,v_M\}$ denotes code units executed at logical clock indices $t(v_i)$, $\mathcal{E}$ denotes artifact dependencies passing tensors or serialized files via a path-aliasing map $\pi:\mathcal{A}\to\mathcal{P}$, and $\Sigma_t$ is the mutable filesystem and memory state at step $t$. Three silent-failure operators degrade validity without raising runtime exceptions: (i)~\emph{namespace collision} $\pi(a_{\mathrm{tr}})=\pi(a_{\mathrm{te}})$ with skip-if-exists caching, which replaces held-out tensors with training tensors; (ii)~\emph{checkpoint overwrite} $\mathcal{O}_t(\pi(m),\theta_t)$, which mutates serialized weights while leaving upstream metric logs referencing $\theta_{t'}$ ($t'<t$); and (iii)~\emph{loose deserialization} $\mathcal{D}_{\mathrm{loose}}(K_{\mathrm{save}},K_{\mathrm{load}})=\{(k,\theta_k):k\in K_{\mathrm{save}}\cap K_{\mathrm{load}}\}$, which silently retains random initialization on $K_{\mathrm{load}}\setminus K_{\mathrm{save}}$ when \texttt{strict=False} or a broad \texttt{try/except} intercepts size mismatches.
+\end{definition}
+
+\begin{definition}[Six Reliability Invariants $\mathcal{I}_1$--$\mathcal{I}_6$]
+A multimodal anomaly pipeline satisfies \emph{execution-state integrity} if and only if, for every reported metric $M$:
+\begin{itemize}
+  \item $\mathcal{I}_1$ (\emph{Provenance Non-Emptiness}): every external fetch returns HTTP~200, yields $N>0$ SHA-256-unique files, logs unused annotations, and strips credentials prior to serialization.
+  \item $\mathcal{I}_2$ (\emph{Split-Namespace Bijectivity}): $\pi(\mathcal{D}_{\mathrm{tr}})\cap\pi(\mathcal{D}_{\mathrm{te}})=\emptyset$ and hash sets satisfy $H(\mathcal{D}_{\mathrm{tr}})\cap H(\mathcal{D}_{\mathrm{te}})=\emptyset$.
+  \item $\mathcal{I}_3$ (\emph{Kinematic and Causal Alignment}): speeds divide by effective stride $s$, accelerations divide by $\Delta t=s/f_{\mathrm{fps}}$, pairwise distances match exact timestamps $t_i=t_j$, angles aggregate via circular $\mathrm{atan2}$, and windows use strictly causal slices $[t-2w,t]$.
+  \item $\mathcal{I}_4$ (\emph{Rank-Contracting Bottleneck}): no linear or affine skip pathway bypasses latent dimension $d_{\mathrm{lat}}<d$, ensuring Jacobian rank $\le d_{\mathrm{lat}}$ across reconstruction maps.
+  \item $\mathcal{I}_5$ (\emph{Strict Deserialization and Lineage}): every load executes with \texttt{strict=True}, empty missing/unexpected key sets, immutable run-ID directories, and zero hardcoded metric fallbacks.
+  \item $\mathcal{I}_6$ (\emph{Nested Statistical Isolation}): scalers, PCA, early stopping, and thresholds fit strictly inside inner training folds; $p/n_{\mathrm{tr}}\le 0.25$ for unregularized tabular stacks; evaluation units match ground-truth masks; and uncertainty bounds account for finite $N$ and clustering.
+\end{itemize}
+\end{definition}
+
+Every verified defect \textbf{B1}--\textbf{B18} in Section~VII corresponds to an explicit violation of at least one invariant $\mathcal{I}_k$ and is mitigated by a deterministic CI assertion in Section~VIII.
+
+\subsection{Forensic Audit Protocol, Statistical Conventions, and Notation}
+
+We audited the executed notebook statically (every cell source, class signature, hyperparameter, file path, fallback literal, and assertion) and dynamically (every stdout log, JSON config, and all $58$ embedded output images). Wherever markdown commentary or dashboard HTML conflicted with executable code or recomputed counts, code and raw counts governed. Every finite-sample proportion is paired with 95\% Wilson score intervals~\cite{wilson1927} (cross-checked against exact Clopper--Pearson limits~\cite{clopper1934} for rare tiers), contingency tests use two-sided exact Fisher tests, clip-level ROC-AUCs report both Hanley--McNeil standard errors~\cite{hanley1982} and exact dynamic-programming (DP) Mann--Whitney $U$ permutation $p$-values (zero Gaussian approximation), multiclass agreement reports Cohen's $\kappa$~\cite{cohen1960}, quadratic-weighted $\kappa_q$~\cite{fleiss1973}, and Gorodkin multiclass MCC~\cite{gorodkin2004}, and ordinal risk models report both linear $\mathrm{MAE}_{\mathrm{ord}}$ and quadratic $\mathrm{MSE}_{\mathrm{ord}}$ alongside severe jump rate $J_{\ge 2}$, explicitly separating false-discovery rate ($\mathrm{FDR}=\mathrm{FP}/(\mathrm{TP}+\mathrm{FP})$) from false-positive rate ($\mathrm{FPR}=\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})$). Window-level evaluations report Kish design effects $\mathrm{DEFF}$~\cite{kish1965} and effective clip counts $N_{\mathrm{eff}}$, while power analyses report minimum detectable effects and required sample sizes $N^*$~\cite{obuchowski1997,button2013}. Table~\ref{tab:nomenclature} summarizes principal notation.
+
+\begin{table*}[!t]
+\centering
+\caption{Principal Mathematical Notation and Statistical Conventions}
+\label{tab:nomenclature}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}L{2.30cm}YL{2.30cm}Y@{}}
+\toprule
+Symbol & Definition & Symbol & Definition \\
+\midrule
+$N, n_{\mathrm{tr}}, n_{\mathrm{te}}$ & Total, per-fold train, and held-out sample counts & $p$ & Feature dimensionality entering a learner ($82$ or $211$) \\
+$\mathbf{x}_i \in \mathbb{R}^p$ & Multimodal feature vector for clip or image $i$ & $y_i \in \{0,1,2,3\}$ & Ordinal risk tier ($\mathrm{LOW}, \mathrm{MED}, \mathrm{HIGH}, \mathrm{CRIT}$) \\
+$\mathbf{F}_t(u,v) \in \mathbb{R}^2$ & Dense Farneb\"ack flow vector at pixel $(u,v)$, frame $t$ & $M_t(u,v), \theta_t(u,v)$ & Flow magnitude $\|\mathbf{F}_t\|_2$ and angle $\mathrm{atan2}(v_y, v_x)$ \\
+$R_t \in [0,1]$ & Circular mean resultant concentration across angles & $U_{\mathrm{flow}}$ & Flow uniformity $\mathrm{clip}(1 - \sigma_{\mathrm{sp}}/\mu, 0, 1)$ \\
+$p_i[k] \in [0,1]^2$ & Centroid of track $i$ at local array index $k$ & $f_{\mathrm{fps}}, s$ & Nominal video rate (Hz) and temporal frame stride \\
+$\mathbf{P}_{\perp}$ & Mean-centering projector $\mathbf{I}_{h_1} - h_1^{-1}\mathbf{1}\mathbf{1}^\top$ & $\mathbf{W}_{\mathrm{skip}}$ & Linear bypass projection $\mathbb{R}^{h_1 \times h_1}$ in \texttt{TrafficAE} \\
+$s_{\mathrm{adv}} \in [0,1]$ & Entropy-weighted $0.7(1{-}p_{\mathrm{clr}})+0.3H/\ln 5$ & $W, \Delta_w$ & Temporal Transformer window ($16$) and stride ($4$) \\
+$U/(n_+ n_-)$ & Exact Mann--Whitney ratio equal to empirical AUC & $\mathrm{SE}_{\mathrm{HM}}$ & Hanley--McNeil asymptotic ROC-AUC standard error \\
+$\kappa, \kappa_q$ & Unweighted and quadratic-weighted Cohen's kappa & $\mathrm{MCC}$ & Gorodkin $K$-category Matthews correlation \\
+$\mathrm{MAE}_{\mathrm{ord}}, \mathrm{MSE}_{\mathrm{ord}}$ & Linear ($L_1$) and quadratic ($L_2$) ordinal tier errors & $J_{\ge 2}$ & Severe jump rate $N^{-1}\sum_i \mathbf{1}[|\hat{y}_i - y_i| \ge 2]$ \\
+$\mathrm{FDR}, \mathrm{FPR}$ & $\mathrm{FP}/(\mathrm{TP}+\mathrm{FP})$ versus $\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})$ & $\mathrm{MDE}, N^*$ & $80\%$-power min. effect ($\alpha=0.05$) and min. clips \\
+$\mathrm{DEFF}, N_{\mathrm{eff}}$ & Design effect $1+(\bar{m}-1)\mathrm{ICC}$ and effective clips & $\mathcal{G}, \mathcal{I}_1$--$\mathcal{I}_6$ & Execution hypergraph and six CI invariants \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Corpus Acquisition, Silent Failures, and Prefix Deduplication}
+
+Six benchmark corpora were requested during setup; exactly four materialized on disk (Table~\ref{tab:datasets}). Both UCSD Ped2 and AAU RainSnow returned HTTP~403 Forbidden during automated retrieval, yet the absence of HTTP status assertions allowed subsequent print banners to declare both archives ``ready'' and ``saved'' ($\mathcal{I}_1$ violated). Consequently, zero thermal imagery and zero pedestrian-crowd clips ever entered modeling. During environment setup, an interactive upload call echoed a live Kaggle API credential file inline inside cell output metadata; all identifiers and keys are omitted from this manuscript and its accompanying package, and key rotation is required prior to public archival. The notebook also lacks stored \texttt{execution\_count} metadata ($0/103$ cells populated), obscuring exact replay order---a well-known forensic blind spot in Colab exports~\cite{pimentel2019}.
+
+\begin{table*}[!t]
+\centering
+\caption{Multi-Dataset Acquisition, Provenance, Unused Annotations, and Verified Analytical Role}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}L{2.05cm}L{2.25cm}L{2.25cm}L{2.00cm}L{2.55cm}Y@{}}
+\toprule
+Dataset & Acquisition Source & Verified Size & Resolution / Rate & Unused Ground Truth & Actual Role and Forensic Status \\
+\midrule
+BDD100K~\cite{yu2020} & Kaggle mirror (7.61\,GB zip) & $10{,}000$ val; $1{,}681$ test imgs & $1280\times 720$ (dashcam) & \texttt{meta.json} weather, time-of-day, boxes & $500$ val in prototype (order mismatch); $252$ test sampled as ``clear'' via UUID filter bug. \\
+DAWN~\cite{kenk2020} & Organized adverse weather archive & $1{,}027$ unique ($1{,}682$ naive) & Variable web JPEG/PNG & $1{,}027$ YOLO \texttt{.txt} vehicle box files & Weather CNN v1 (5 cls, $821/206$) and v2 (4 cls + BDD clear, $1{,}023/256$). \\
+WSDOT I-5~\cite{chan2005} & Kaggle CC0-1.0 (60.5\,MB) & $254$ \texttt{.avi} clips ($7{,}116$ tracks) & $320\times 240$, $10.0$\,fps avg. & Manual L/M/H congestion labels & Primary highway corpus ($N=254$); contains \texttt{SR 516} splice tear at $t=0$ in demo clips. \\
+CUHK Avenue~\cite{lu2013} & Standard Avenue archive & $16$ tr ($15{,}328$\,f), $21$ te ($15{,}324$\,f) & $640\times 360$, $25$\,fps & $21$ pixel-level \texttt{.mat} label masks & Cross-domain anomaly benchmark evaluated strictly at clip level ($N=37$) without masks. \\
+UCSD Ped2 & Remote HTTP fetch & $0$ files & --- & --- & \textbf{HTTP~403 Forbidden}; misleading readiness banner printed. \\
+AAU RainSnow & Remote HTTP fetch & $0$ files & --- & --- & \textbf{HTTP~403 Forbidden}; misleading ``saved'' banner printed. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Fig.~\ref{fig:provenance} contrasts acquired versus failed corpora alongside weather-ingestion deduplication and highway transfer collapse. An initial DAWN ingestion script counted classes by substring matching across filenames; because the token \texttt{storm} occurs inside \texttt{rain\_storm}, \texttt{sand\_storm}, and \texttt{snow\_storm} ($691$ files), unique imagery inflated from $1{,}027$ to $1{,}682$ ($+63.8\%$ cross-class duplication; $\mathcal{I}_2$ violated). Later weather training replaced substring checks with nine mutually exclusive filename prefixes (Table~\ref{tab:dawn_prefixes}), recovering all $1{,}027$ unique images while still discarding all $1{,}027$ accompanying YOLO vehicle bounding-box \texttt{.txt} annotations. Equally consequential, the downloaded BDD100K archive contained $136{,}000$ still photographs and zero video streams; early optical-flow and sliding-window prototypes therefore computed synthetic motion between unrelated static street scenes (Table~\ref{tab:proto_audit}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/Fig2_Corpus_Provenance_and_Collapse.pdf}
+\caption{Corpus provenance, deduplication, and domain-transfer collapse. (a) Acquired versus HTTP~403-omitted corpora on a symmetric log scale, contrasting naive DAWN substring inflation ($1{,}682$, $+63.8\%$ overlap) against prefix deduplication ($1{,}027$ unique images). (b) Zero-shot EfficientNet-B0~v2 predictions on WSDOT I-5 clips ($N=254$, 95\% Wilson CIs), collapsing to $241$ rain ($94.9\%$), $13$ snow ($5.1\%$), and $0$ clear/fog/sand, paired with the BDD100K UUID filter that passed $1{,}681/1{,}681$ test images unfiltered.}
+\label{fig:provenance}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+\vspace{0pt}
+\centering
+\caption{Exact DAWN Filename-Prefix Mapping ($N=1{,}027$ Unique Images)}
+\label{tab:dawn_prefixes}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}L{2.45cm}C{0.95cm}L{2.00cm}Y@{}}
+\toprule
+Raw Filename Prefix & Count & v1 Class (5-cls) & v2 Class (4-cls) \\
+\midrule
+\texttt{foggy} & $104$ & fog ($104$) & \multirow{3}{*}{fog ($300$)} \\
+\texttt{haze} & $114$ & \multirow{2}{*}{haze ($196$)} & \\
+\texttt{mist} & $82$ & & \\
+\texttt{rain\_storm} & $200$ & rain ($200$) & rain ($200$) \\
+\texttt{sand\_storm} & $232$ & \multirow{4}{*}{sandstorm ($323$)} & \multirow{4}{*}{sand ($323$)} \\
+\texttt{sand\_storm\_g2\_} & $53$ & & \\
+\texttt{sand\_storm\_g2} & $2$ & & \\
+\texttt{dusttornado} & $36$ & & \\
+\texttt{snow\_storm} & $204$ & snow ($204$) & snow ($204$) \\
+\midrule
+\textbf{Total unique} & $\mathbf{1{,}027}$ & \textbf{821 tr / 206 val} & \textbf{1,027} (+252 BDD clear) \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\vspace{0pt}
+\centering
+\caption{Early Still-Image Prototype Quantitative Audit (BDD100K and DAWN)}
+\label{tab:proto_audit}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}L{2.55cm}L{2.60cm}Y@{}}
+\toprule
+Prototype Check & Logged Result & Verified Defect \\
+\midrule
+\texttt{dtype=str} tiers & L=167, M=207, H=126 & Truncated to \texttt{<U1} char \\
+P30/P70 cutoffs & $0.3013 / 0.6346$ & L=150, M=200, H=150 \\
+Corr. w/ \texttt{risk\_score} & Wx $0.904$; Cmp. $0.214$ & $+\text{blur\_score}$ sign flip \\
+Sliding window ($W=10$) & $(490, 10)$; $49 > \mathrm{P}_{90}$ & Run on unrelated stills \\
+DAWN first 500 imgs & $0.6718 \pm 1.2005$ & \texttt{complex\_risk=0}; indep. IQR \\
+Fake video (\texttt{2000:2200}) & Motion $= 0.8007$ & Constant flow diff. proxy \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{table*}
+
+\subsection{Visual Forensics: UUID Shortcut, Sign Inversion, and Camera Splice}
+
+To construct a ``clear'' baseline class in Weather Classifier~v2, the ingestion script excluded BDD100K files whose \emph{filename} matched the substrings \texttt{rain}, \texttt{fog}, \texttt{snow}, or \texttt{night}, ignoring the structured \texttt{meta.json} weather annotations shipped with BDD100K. Because BDD100K filenames are hexadecimal UUID hashes (e.g., \texttt{cb2fe290-8786cd14.jpg}), all $1{,}681/1{,}681$ test images bypassed the filter unscreened, and $252$ dashcam photos were labeled ``clear.'' Fig.~\ref{fig:visual_forensics}(a) provides direct visual proof: both sampled BDD100K ``clear'' inputs depict \emph{nighttime} urban dashcams whose GradCAM++~\cite{chattopadhay2018} heatmaps lock onto vehicle hoods, lane markings, and streetlight glare rather than clear sky or dry pavement, confirming domain-origin shortcut learning~\cite{geirhos2020}. Note also that GradCAM++ was sampled across the combined corpus (including training images), failing the sanity-separation criterion stressed by Adebayo \textit{et al.}~\cite{adebayo2018}.
+
+Fig.~\ref{fig:visual_forensics}(b) and Table~\ref{tab:proto_audit} document three early prototype defects: unsorted \texttt{os.listdir} traversal misaligned against sorted filenames during plotting; a visibility heuristic adding positive Laplacian variance (\texttt{blur\_score}, which grows with image \emph{sharpness}) as risk, ranking nighttime intersections ``LOW RISK'' and bright blue-sky highways ``HIGH RISK''; and \texttt{dtype=str} arrays (\texttt{<U1}) truncating ``LOW'', ``MEDIUM'', and ``HIGH'' labels to single characters. Independently, frame-by-frame inspection of WSDOT demo clips (\texttt{cctv052x2004080617x00076.avi} and \texttt{cctv052x2004080615x00031.avi}) reveals a real \emph{intra-clip camera splice tear} at $t=0$: the upper $85\%$ displays a wet \texttt{I-5 SR 516} camera view stitched above a narrow strip of \texttt{I-5 S 188th St}, switching abruptly to continuous \texttt{I-5 S 188th St} footage for $t\ge 1$. Because temporal windowing and vehicle tracking ingest $t=0$ unmasked, frame-zero transitions inject artificial motion spikes unrelated to traffic physics.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig3_Visual_Forensics_GradCAM.pdf}
+\caption{Visual forensics extracted from executed notebook outputs. (a) Weather Classifier~v2 raw inputs and GradCAM++ maps: both BDD100K ``clear'' examples (left of dashed divider) depict nighttime dashcam scenes where attention locks onto hoods and streetlights, evidencing domain-origin shortcut learning~\cite{geirhos2020}, while DAWN overlays localize storm cues. GradCAM++ sampled the combined corpus including training frames. (b) Early BDD100K prototype extremes where positive Laplacian-variance scoring plus unsorted-versus-sorted directory indexing ranked a nighttime intersection ``LOW RISK'' and a clear blue-sky highway ``HIGH RISK.''}
+\label{fig:visual_forensics}
+\end{figure*}
+
+\section{Audited Architecture and Verbatim Source-Level Defects}
+
+Fig.~\ref{fig:arch} maps the end-to-end architecture across all four corpora alongside defect taps \textbf{F1}--\textbf{F6}. Verbatim re-inspection of the notebook source uncovered five material implementation details that earlier prose commentary obscured; we document exact configurations, tensor dimensions, and source faults across all four stages below.
+
+\subsection{Weather Encoders (EfficientNet-B0 v1 and v2)}
+
+Both weather variants fine-tune ImageNet-pretrained EfficientNet-B0~\cite{tan2019} ($4{,}172{,}161$ total backbone parameters; Table~\ref{tab:wx_arch}). Version~v1 froze \texttt{features[:6]} ($3{,}320{,}353$ trainable parameters; $4{,}044$ per training image at $n_{\mathrm{tr}}=821$), trained for $15$ epochs on Tesla~T4 with \texttt{ColorJitter(0.2, 0.2, 0.2)} (perturbing chromatic cues that separate amber sandstorms from gray fog and rain), and extracted $128\mathrm{D}$ pre-ReLU linear embeddings.
+
+Version~v2 ran three-stage progressive unfreezing on CPU ($\approx 83$\,min): Stage~1 (head only, budget $8$ epochs, early stop at epoch $5$), Stage~2 (last $3$ blocks, $10$ epochs), and Stage~3 (full network, budget $12$ epochs, early stop at epoch $7$; $22$ executed epochs total) with CutMix~\cite{yun2019cutmix}, Mixup~\cite{zhang2018mixup} ($\alpha=0.2$, $p_{\mathrm{CM}}=0.5$), label smoothing ($0.1$), and a custom exponential moving average (EMA) wrapper that updated \texttt{named\_parameters()} while omitting \texttt{BatchNorm} running mean and variance buffers. Critically, verbatim inspection reveals three additional defects:
+\begin{enumerate}
+  \item \emph{Double-Inverse Class Reweighting:} Training computes $w_k = 1/(n_k+1)$ (normalized to mean $1$) and passes $w_k$ simultaneously to \texttt{WeightedRandomSampler} ($1{,}290$ resampled draws per epoch) \emph{and} \texttt{CrossEntropyLoss(weight=\allowbreak train\_weights)}, squaring the effective minority-to-majority gradient ratio to $(n_{\max}/n_{\min})^2 \approx (258/160)^2 = 2.60\times$ (\textbf{B16}).
+  \item \emph{Entropy-Weighted Adverse Score and Empty-Group Fallback:} Contrary to naive descriptions of $1-P(\mathrm{clear}\mid v)$, the exact highway adverse-weather score is
+  \begin{equation}
+  s_{\mathrm{adv}}(v) = 0.7\bigl(1 - P(\mathrm{clear}\mid v)\bigr) + 0.3\,\frac{H(\mathbf{p}_v)}{\ln K},
+  \label{eq:sadv}
+  \end{equation}
+  where $K=5$ and $H(\mathbf{p}_v)=-\sum_k p_k \ln(p_k + 10^{-10})$ is Shannon entropy. Because all $254$ overcast highway clips fell into the severe bucket ($s_{\mathrm{adv}}\ge 0.6$, mean $0.863$), both the clear ($s_{\mathrm{adv}}<0.3$) and moderate ($0.3\le s_{\mathrm{adv}}<0.6$) subsets were empty ($0$ videos). The calibration code substituted hardcoded fallback literals \texttt{p50\_c=0.20} and \texttt{p50\_m=0.25}, computing $m_s = 1.0 + 0.30\,(0.2293-0.20)/0.20 = 1.044$ and scaling every highway clip by a \emph{constant} factor ($0.2393\to 0.2498$; \textbf{B17}).
+  \item \emph{Validation vs. Highway Snapshot Mismatch:} Highway $1280\mathrm{D}$ features averaged $6$ frames across \emph{all three} saved validation-$F_1$ snapshots (\texttt{top\_k[0..2]}), compressed via PCA ($1280\to 128$, $95.41\%$ variance) fit across all $254$ clips prior to CV, whereas reported validation accuracy ($0.8828$) evaluated only the single \texttt{top\_k[0]} state dictionary (and the closing log erroneously announced ``\texttt{210D total}'' rather than $211\mathrm{D}$).
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\caption{EfficientNet-B0 Weather Encoder Configurations (v1 vs. v2)}
+\label{tab:wx_arch}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\columnwidth}{@{}L{1.62cm}L{3.10cm}Y@{}}
+\toprule
+Attribute & Version v1 (DAWN Only) & Version v2 (DAWN + BDD) \\
+\midrule
+Classes ($K$) & $5$ (fog, haze, rain, sand, snow) & $5$ (clear, fog, rain, sand, snow) \\
+Split ($n_{\mathrm{tr}}/n_{\mathrm{val}}$) & $821/206$ ($N=1{,}027$) & $1{,}023/256$ ($N=1{,}279$) \\
+Class weighting & Unweighted CE & Double inv.: sampler + CE (\textbf{B16}) \\
+Device / Time & Tesla T4 / $315.2$\,s & CPU / $\approx 5{,}000$\,s \\
+Regularization & ColorJitter, Drop($0.3, 0.2$) & CutMix/Mixup, LS=$0.1$, EMA* \\
+Schedule & AdamW $10^{-3}$, Cosine ($15$ ep) & 3-stage (max $8{+}10{+}12$; ran $5{+}10{+}7$) \\
+Param. Count & $4.17\mathrm{M}$ ($3.32\mathrm{M}$ train.) & $4.17\mathrm{M}$ (full stage-3 train.) \\
+Embedding & $128\mathrm{D}$ pre-ReLU linear & $1280\mathrm{D}\xrightarrow{\mathrm{PCA}}128\mathrm{D}+s_{\mathrm{adv}}$~\eqref{eq:sadv} \\
+Eval / HW Ckpt & Best val acc ($0.8447$) & Val: \texttt{top\_k[0]}; HW: 3 snaps \\
+\bottomrule
+\end{tabularx}
+\tabnote{*EMA omitted \texttt{BatchNorm} running buffers; HW mult. used fallback \texttt{p50\_c=0.20} ($\times 1.044$).}
+\end{table}
+
+\subsection{Object Detection, Non-Kalman Tracking, and Kinematics}
+
+Detection loads cached YOLOv8s~\cite{jocher2023} \texttt{.npy} detections extracted at frame stride $s=2$ with adaptive confidence thresholds ($0.25$ nominal; $0.15$ when $\bar{I}_{\mathrm{gray}}<60$ or $\sigma_{\mathrm{gray}}<28 \wedge \bar{I}_{\mathrm{gray}}>90$). Summary logging printed ``Max veh any frame: 19'' by calling \texttt{int(avg\_v.max())}, reporting the maximum \emph{per-video mean} rather than the single-frame peak ($\ge 20$ vehicles visible in overlays).
+
+Multi-object tracking implements a Euclidean \texttt{CentroidTracker} solved via the Hungarian algorithm~\cite{kuhn1955} without Kalman state prediction (unlike SORT~\cite{bewley2016}, DeepSORT~\cite{wojke2017}, or ByteTrack~\cite{zhang2022bytetrack}), using \texttt{max\_disappeared=3}, \texttt{max\_distance=0.15}, \texttt{min\_track\_len=3}, and COCO classes $\{1,2,3,5,7\}$. Algorithm~\ref{alg:track} highlights three verified kinematic defects violating $\mathcal{I}_3$: (i)~omitting stride $s=2$ doubles computed speeds; (ii)~omitting $1/\Delta t$ leaves accelerations unscaled per frame step; and (iii)~computing inter-vehicle proximity via track-relative index $p_i[k]-p_j[k]$ rather than synchronized frame timestamp $t_i[k]=t_j[k]$ pairs vehicles that entered the scene dozens of frames apart (quantified in Theorem~2 and Fig.~\ref{fig:skip_kinematics}(c)). Table~\ref{tab:traj_features} catalogs the resulting $25\mathrm{D}$ trajectory and $5\mathrm{D}$ metadata descriptors.
+
+\begin{table}[!t]
+\centering
+\caption{Trajectory ($25\mathrm{D}$) and Detection Metadata ($5\mathrm{D}$) Feature Blocks}
+\label{tab:traj_features}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\columnwidth}{@{}L{0.82cm}L{2.85cm}Y@{}}
+\toprule
+Idx & Feature Names & Computation / Forensic Caveat \\
+\midrule
+0--5 & \texttt{avg\_speed, speed\_std, max\_speed, speed\_p25/75/95} & $\|\Delta p\|\cdot f_{\mathrm{fps}}$; \textbf{$2\times$ inflated} (ignores stride $s=2$). \\
+6--9 & \texttt{avg\_accel, accel\_std, max\_abs\_accel, mean\_abs\_accel} & $\mathrm{diff}(v)$ across steps; \textbf{omits $1/\Delta t$ factor}. \\
+10--13 & \texttt{avg\_dir\_change, std, max, sharp\_turn\_ratio} & Turning angle $\Delta\psi\in[0,\pi]$ between velocity vectors. \\
+14--15 & \texttt{avg\_curvature, curvature\_std} & Discrete curvature proxy per step. \\
+16--19 & \texttt{avg\_track\_len, std, total\_tracks, tracks\_per\_frame} & Duration, count ($7{,}116$ total), occupancy rate. \\
+20--21 & \texttt{avg\_min\_inter\_dist, closest\_approach} & $\min_k\|p_i[k]-p_j[k]\|_2$; \textbf{async} ($t_i[k]\ne t_j[k]$). \\
+22--24 & \texttt{avg\_lateral\_spread, stop\_ratio, longest\_track} & Lateral std.; frac. $v<0.01$ ($\approx 3.2$\,px/s); max len. \\
+\midrule
+M0--M4 & $5\mathrm{D}$ detection metadata & Vehicle mean/std/max, density proxy, class mix. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{ieeealgo}{Implemented \texttt{CentroidTracker} and Kinematic Feature Extraction (With Audited Fault Locations)}{alg:track}
+\textbf{Input:} Per-frame YOLO boxes $\mathcal{B}_t$ ($s=2$), nominal rate $f_{\mathrm{fps}}$, $\tau_{\mathrm{dist}}=0.15$, $m_{\max}=3$, $L_{\min}=3$.\par
+\textbf{Output:} Track set $\mathcal{T}$ and clip descriptor $\mathbf{f}_{\mathrm{traj}} \in \mathbb{R}^{25}$.\par\vspace{2pt}
+\noindent\rule{\columnwidth}{0.4pt}\par\vspace{2pt}
+\hangindent=1.1em\hangafter=1 1: Initialize active tracks $\mathcal{A} \leftarrow \emptyset$ with normalized centroids $c_b \in [0,1]^2$.\par
+\hangindent=1.1em\hangafter=1 2: \textbf{for} each sampled frame index $t = 0, s, 2s, \dots$ \textbf{do}\par
+\hangindent=1.9em\hangafter=1 3: \quad Compute Euclidean cost matrix $C_{ij} = \|c_i - c_j\|_2$ (no Kalman velocity prediction).\par
+\hangindent=1.9em\hangafter=1 4: \quad Solve linear assignment via Hungarian method~\cite{kuhn1955}; accept matches if $C_{ij} \le \tau_{\mathrm{dist}}$.\par
+\hangindent=1.9em\hangafter=1 5: \quad Register unmatched detections; prune tracks missing $> m_{\max}$ steps.\par
+\hangindent=1.1em\hangafter=1 6: Keep tracks $\mathcal{T} = \{T_i : |T_i| \ge L_{\min}\}$ (store positions $p_i[0..L_i-1]$ without \texttt{frame\_idx}).\par
+\hangindent=1.1em\hangafter=1 7: Compute speeds $v_i[k] = \|p_i[k+1]-p_i[k]\|_2 \cdot f_{\mathrm{fps}}$. \hfill \textcolor{red!70!black}{\textit{// Defect: missing $/s$}}\par
+\hangindent=1.1em\hangafter=1 8: Compute accelerations $a_i[k] = v_i[k+1]-v_i[k]$. \hfill \textcolor{red!70!black}{\textit{// Defect: missing $/\Delta t$}}\par
+\hangindent=1.1em\hangafter=1 9: \textbf{for} pairs $(i,j)$ with overlap $o = \min(|p_i|,|p_j|)$ \textbf{do}\par
+\hangindent=1.9em\hangafter=1 10: \quad $d_{ij} \leftarrow \min_{0\le k < o} \|p_i[k] - p_j[k]\|_2$. \hfill \textcolor{red!70!black}{\textit{// Defect: async $t_i[k]\ne t_j[k]$}}\par
+\hangindent=1.1em\hangafter=1 11: Aggregate quantiles, curvature, \texttt{stop\_ratio}, and $d_{ij}$ into $\mathbf{f}_{\mathrm{traj}} \in \mathbb{R}^{25}$.\par
+\end{ieeealgo}
+
+\subsection{Dense Farneb\"ack Optical Flow (20D Aggregate, 8D Series)}
+
+Dense optical flow~\cite{farneback2003} (\texttt{pyr\_scale=0.5}, \texttt{levels=3}, \texttt{winsize=15}, \texttt{iterations=3}, \texttt{poly\_n=5}, \texttt{poly\_sigma=1.2}) executes at $320\times 240$ with stride $s=2$ (max $300$ frames) on WSDOT I-5 and stride $s=1$ (max $500$ frames) on CUHK Avenue (Table~\ref{tab:flow_features}). Per-frame dominant orientation averages wrapped angles on $[0,2\pi)$ arithmetically rather than computing the circular resultant vector~\cite{mardia2000}, generating severe cancellation across the $0/2\pi$ seam (e.g., $1^\circ$ and $359^\circ$ average to $180^\circ$). Simultaneously, \texttt{flow\_uniformity} clips $1-\sigma_{\mathrm{sp}}/\mu$ at zero and collapses identically to $0.0000$ on every WSDOT clip.
+
+\begin{table}[!t]
+\centering
+\caption{Dense Farneb\"ack Optical-Flow Feature Blocks ($20\mathrm{D}$ and $8\mathrm{D}$)}
+\label{tab:flow_features}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\columnwidth}{@{}L{0.92cm}L{2.95cm}Y@{}}
+\toprule
+Block & Dimensions / Names & Exact Formula / Audited Issue \\
+\midrule
+Mag. & \texttt{mean, std, max, p25, p75, p95} ($6\mathrm{D}$) & Framewise spatial mean magnitude $m_t$ aggregated per video. \\
+Dir. & \texttt{dom\_dir, dir\_consistency, dir\_entropy} ($3\mathrm{D}$) & Resultant $R$; \textbf{arithmetic mean on $[0,2\pi)$} distorts $0/2\pi$ seam. \\
+Instab. & \texttt{flow\_instab\_mean/\allowbreak std/\allowbreak max}, \texttt{max\_change, jerk, ratio} ($6\mathrm{D}$) & $|\Delta m_t|$, $|\Delta^2 m_t|$, peak jumps; top MI driver (\texttt{flow\_jerk}). \\
+Spatial & \texttt{sp\_std, horiz\_ratio, vert\_ratio, uniformity, high\_ratio} ($5\mathrm{D}$) & $|v_x|/(|v_x|+|v_y|)$; \textbf{\texttt{uniformity}$\equiv 0.0000$} ($\sigma/\mu=2.05$). \\
+\midrule
+Seq. $8\mathrm{D}$ & $[m_t, |\Delta m_t|, \bar{m}_w, s_w,$ $|m_t-\bar{m}_w|, z_w, |\Delta^2 m_t|, r_{\mathrm{pct}}]$ & \textbf{Acausal}: centered $[t-w,t+w]$ and full-video rank $r_{\mathrm{pct}}$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Anomaly Learners, Double Leakage, and Stacking Source Audit}
+
+Table~\ref{tab:nn_specs} verifies exact parameter counts down to the single scalar ($293{,}192$ for highway \texttt{TempTransAE}; $110{,}360$ for Avenue). Early PCA($0.95$) collapsed highway features from $45\mathrm{D}$ to $2\mathrm{D}$ and Avenue from $20\mathrm{D}$ to $4\mathrm{D}$ across combined splits, feeding $4\times$ and $1.5\times$ overcomplete MLPs that exploded to maximum MSE $89{,}781.54$. The revised \texttt{TrafficAE} added a direct linear bypass \texttt{self.skip\_proj = nn.Linear($h_1$, $h_1$)} across the nominal bottleneck; \texttt{skip\_proj} alone accounts for $9{,}312/24{,}416=38.1\%$ of highway parameters ($2{,}352/6{,}352=37.0\%$ on Avenue), while the full skip-capable pathway ($\mathbf{W}_1$, \texttt{LN}, \texttt{skip\_proj}, $\mathbf{W}_3$) accounts for $13{,}460/24{,}416=55.1\%$ ($3{,}466/6{,}352=54.6\%$ on Avenue), enabling near-identity memorization (Theorem~1).
+
+The Temporal Transformer AE~\cite{vaswani2017} maps $16$-frame windows (stride $4$) of the acausal $8\mathrm{D}$ flow series (whose seventh channel is the full-video percentile rank $r_{\mathrm{pct}}$) using adaptive latent regularization $\mathcal{L}=\mathcal{L}_{\mathrm{MSE}}+0.01\,\mathrm{sg}(\mathcal{L}_{\mathrm{MSE}})\,\mathbb{E}[z^2]$. Its composite clip score adds a quantile-exceedance term $0.25\,P_{95}+0.15\,P_{99}+0.10\,\mathrm{high\_error\_ratio}$, where $\mathrm{high\_error\_ratio}=M^{-1}\sum_{m=1}^M \mathbf{1}[e_m > \mathrm{P}_{90}(\mathbf{e})]$ is approximately constant (Theorem~2(d)). Re-executing the training script under \texttt{CosineAnnealingLR}~\cite{loshchilov2017} silently overwrote all \texttt{OneCycleLR}~\cite{smith2019onecycle} checkpoints on disk ($\mathcal{O}_t$, violation of $\mathcal{I}_5$). Meanwhile, despite a comment reading ``equal weights for highway,'' anomaly fusion applied Avenue test-label-derived weights ($w_Z=0.241, w_{\mathrm{IF}}=0.174, w_{\mathrm{LOF}}=0.200, w_{\mathrm{AE}}=0.385$) to \emph{both} Avenue and WSDOT I-5, and sequence fusion combined un-normalized highway scores ($[0.039, 0.599]$) with min-max $[0,1]$ temporal scores using Avenue-leaked weights ($W_{\mathrm{P5}}=0.393, W_{\mathrm{T}}=0.607$ under \texttt{OneCycleLR}; $0.505, 0.495$ under \texttt{CosineAnnealingLR}).
+
+Finally, verbatim comparison of the $82\mathrm{D}$ and $211\mathrm{D}$ risk-stacking pipelines reveals three distinct defects behind the reported $+0.0651$ Macro-F1 lift:
+\begin{enumerate}
+  \item \emph{Estimator Swap and Internal Validation Shrinkage:} Whereas the $82\mathrm{D}$ baseline trained a PyTorch \texttt{RiskMLP} with \texttt{BatchNorm1d} and \texttt{Dropout(0.3)}, the $211\mathrm{D}$ run substituted \texttt{sklearn.neural\_network.MLPClassifier} with \texttt{hidden\_layer\_sizes=(128,64,32)} and \texttt{early\_stopping=True, validation\_fraction=0.15}, shrinking the internal training fold from $n_{\mathrm{tr}}=203$ to $n_{\mathrm{tr}}\approx 172$ and pushing the capacity ratio to $p/n_{\mathrm{tr}}=211/172=1.227$.
+  \item \emph{Validation-Fold Early Stopping and Duplicate Learner:} LightGBM~\cite{ke2017} passed the held-out validation fold \texttt{va\_i} to \texttt{early\_stopping(30)} (optimism leakage~\cite{varma2006,cawley2010}), and CatBoost~\cite{prokhorenkova2018} was absent at runtime, triggering the silent fallback \texttt{oof\_cb[va\_i] = oof\_lgb[va\_i]}---giving LightGBM $8$ of $12$ meta-features in the logistic stacker~\cite{wolpert1992}.
+  \item \emph{MC Dropout Count Discrepancy and BN Mode:} In the $82\mathrm{D}$ uncertainty summary, the executed loop ran $5$ fold MLPs $\times\,10$ stochastic passes $=50$ forward passes with \texttt{mlp.train()} keeping \texttt{BatchNorm1d} in training mode ($4/5=80\%$ in-sample per clip), while the saved JSON hardcoded \texttt{'mc\_dropout\_passes': 30} (\textbf{B18}).
+\end{enumerate}
+
+\begin{table*}[!t]
+\centering
+\caption{Neural Anomaly Architecture Specifications, Exact Parameter Counts, and Capacity Ratios}
+\label{tab:nn_specs}
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}L{2.25cm}L{3.55cm}C{1.25cm}C{1.60cm}C{1.25cm}L{1.85cm}Y@{}}
+\toprule
+Model & Layer Topology & Total Params & Train Samples & Params / Unit & Schedule & Primary Audited Defect \\
+\midrule
+AE v1 (HW) & $2{\to}32{\to}16{\to}8{\to}16{\to}32{\to}2$ & $<2\mathrm{k}$ & $254$ clips & $<8\times$ & Adam, $300$ ep & $4\times$ overcomplete; MSE exploded ($89{,}782$). \\
+AE v1 (AV) & $4{\to}\cdots{\to}6{\to}\cdots{\to}4$ & $<1\mathrm{k}$ & $37$ (leaked) & $<27\times$ & Adam, $300$ ep & Combined tr+te PCA; $76.2\%$ dup. cache. \\
+\texttt{TrafficAE} (HW) & $20{\to}96{\to}48{\to}12{\to}48{\to}96{\to}20$ & $24{,}416$ & $254$ clips & $96.1\times$ & OneCycle, $500$ ep & \texttt{skip\_proj}: $38.1\%$ ($55.1\%$ path). \\
+\texttt{TrafficAE} (AV) & $10{\to}48{\to}24{\to}6{\to}24{\to}48{\to}10$ & $6{,}352$ & $16$ clips & $397.0\times$ & OneCycle, E82 stop & Bypass $h_1{-}2=46\gg 10$; $0$ held-out. \\
+\texttt{TempTransAE} (HW) & $d{=}64, h{=}4, L_e{=}3, L_d{=}2, z{=}32$ & $293{,}192$ & $756$ wins & $387.8\times$ & OneCycle vs. Cos. & Acausal $8\mathrm{D}$; Cos. overwrote OneCycle. \\
+\texttt{TempTransAE} (AV) & $d{=}48, h{=}4, L_e{=}2, L_d{=}1, z{=}24$ & $110{,}360$ & $1{,}727$ wins & $63.9\times$ & OneCycle vs. Cos. & Same $16$ clips; Cos. dropped AUC $-0.170$. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Theoretical Boundary Conditions, Proofs, and Controlled Simulations}
+
+We establish six formal theorems and three corollaries explaining the exact mathematical mechanisms behind the audited failures. Every bound is validated numerically against reproducible Monte Carlo simulations ($100$--$200$ seeds, $120{,}000$-draw Bayes frontiers, and exact dynamic-programming permutation distributions) and visualized across Figs.~\ref{fig:circuits}, \ref{fig:theory_verif}, and~\ref{fig:skip_kinematics}--\ref{fig:power_surface}.
+
+\begin{theorem}[LayerNorm Skip Bypass: Rank Saturation, Scale Erasure, and Gradient Short-Circuit]
+Let $\mathbf{x}\in\mathbb{R}^d$ enter \texttt{TrafficAE} with first hidden state $\mathbf{e}_1 = \sigma(\mathrm{LN}(\mathbf{W}_1\mathbf{x}+\mathbf{b}_1))\in\mathbb{R}^{h_1}$, where $\sigma$ is LeakyReLU($\alpha=0.1$), $\mathbf{W}_1\in\mathbb{R}^{h_1\times d}$, $\mathbf{P}_\perp=\mathbf{I}_{h_1}-h_1^{-1}\mathbf{1}\mathbf{1}^\top$, and $h_1-2>d$. Suppose decoder stage~2 adds a linear skip $\mathbf{d}_2=\mathrm{dec}_2(\mathbf{d}_1)+\mathbf{W}_{\mathrm{skip}}\mathbf{e}_1$ before $\hat{\mathbf{x}}=\mathbf{W}_3\mathbf{d}_2+\mathbf{b}_3$. Assume $\mathrm{rank}(\mathbf{P}_\perp\mathbf{W}_1)=d$ and $\|\mathbf{P}_\perp(\mathbf{W}_1\mathbf{x}+\mathbf{b}_1)\|_2>0$. Then: (a)~the nominal bottleneck $d_{\mathrm{lat}}<d$ imposes no linear rank cap on $\mathbf{x}\mapsto\hat{\mathbf{x}}$; (b)~when $\mathbf{b}_1=\mathbf{0}$, LayerNorm erases positive radial scaling $\mathbf{x}\mapsto c\mathbf{x}$ ($c>0$), whereas generic $\mathbf{b}_1\notin\mathrm{col}(\mathbf{P}_\perp\mathbf{W}_1)$ restores local injectivity on compact domains; and (c)~at initialization under isotropic weights $\mathbf{W}_{\mathrm{enc}}\in\mathbb{R}^{d_{\mathrm{lat}}\times h_1}$, $\mathbf{W}_{\mathrm{dec}}\in\mathbb{R}^{h_1\times d_{\mathrm{lat}}}$, $\mathbf{W}_{\mathrm{skip}}\in\mathbb{R}^{h_1\times h_1}$ with entry variances $1/h_1$, $1/d_{\mathrm{lat}}$, and $1/h_1$, the expected squared Frobenius gradient ratio satisfies $\mathbb{E}[\|\nabla_{\mathbf{W}_{\mathrm{skip}}}\mathcal{L}\|_F^2]/\mathbb{E}[\|\nabla_{\mathbf{W}_{\mathrm{enc}}}\mathcal{L}\|_F^2] = 1$, directing equal first-order gradient energy around the bottleneck.
+\end{theorem}
+
+\begin{IEEEproof}
+Because $\sigma(u)=u$ for $u\ge 0$ and $\sigma(u)=0.1u$ for $u<0$, $\sigma$ is a strictly monotonic piecewise-linear bijection on $\mathbb{R}$. LayerNorm~\cite{ba2016ln} projects pre-activations via $\mathbf{P}_\perp$ (rank $h_1-1$) onto the zero-mean subspace and normalizes to the $(h_1-2)$-sphere inside $\mathrm{im}(\mathbf{P}_\perp)$. Setting $\mathrm{dec}_2(\mathbf{d}_1)\equiv\mathbf{0}$ yields
+\begin{equation}
+\hat{\mathbf{x}}_{\mathrm{skip}}(\mathbf{x}) = \mathbf{W}_3\mathbf{W}_{\mathrm{skip}}\,\sigma\bigl(\mathrm{LN}(\mathbf{W}_1\mathbf{x}+\mathbf{b}_1)\bigr) + \mathbf{b}_3,
+\label{eq:skip_bypass}
+\end{equation}
+whose intermediate rank capacity is $\min(h_1-2,d)$. Because $\mathrm{rank}(\mathbf{P}_\perp\mathbf{W}_1)=d$ and $h_1-2>d$ in both implemented models ($94>20$ highway; $46>10$ Avenue), $\mathbf{W}_3\mathbf{W}_{\mathrm{skip}}$ achieves full rank $d$ bypassing $d_{\mathrm{lat}}\in\{12,6\}$ completely. For~(b), when $\mathbf{b}_1=\mathbf{0}$, $\mathbf{P}_\perp\mathbf{W}_1(c\mathbf{x})/\|\mathbf{P}_\perp\mathbf{W}_1(c\mathbf{x})\|_2 \equiv \mathbf{P}_\perp\mathbf{W}_1\mathbf{x}/\|\mathbf{P}_\perp\mathbf{W}_1\mathbf{x}\|_2$ for all $c>0$ (up to stability $\epsilon$), collapsing radial amplitude. For generic $\mathbf{b}_1\notin\mathrm{col}(\mathbf{P}_\perp\mathbf{W}_1)$, the ray $\{c\mathbf{W}_1\mathbf{x}+\mathbf{b}_1:c>0\}$ projects onto a non-degenerate great-circle arc on $\mathbb{S}^{h_1-2}$, restoring local injectivity. For~(c), let $\mathbf{G}=\partial\mathcal{L}/\partial\mathbf{d}_2$. By chain rule, $\nabla_{\mathbf{W}_{\mathrm{skip}}}\mathcal{L}=\mathbf{G}\mathbf{e}_1^\top$ while $\nabla_{\mathbf{W}_{\mathrm{enc}}}\mathcal{L}=\mathbf{W}_{\mathrm{dec}}^\top\mathbf{G}\mathbf{e}_1^\top$. Taking expectation over independent zero-mean entries of $\mathbf{W}_{\mathrm{dec}}$ yields $\mathbb{E}[\mathbf{W}_{\mathrm{dec}}\mathbf{W}_{\mathrm{dec}}^\top] = d_{\mathrm{lat}}\cdot(1/d_{\mathrm{lat}})\mathbf{I}_{h_1}=\mathbf{I}_{h_1}$, whence $\mathbb{E}[\|\nabla_{\mathbf{W}_{\mathrm{enc}}}\mathcal{L}\|_F^2]=\mathbb{E}[\mathrm{tr}(\mathbf{e}_1\mathbf{G}^\top\mathbf{W}_{\mathrm{dec}}\mathbf{W}_{\mathrm{dec}}^\top\mathbf{G}\mathbf{e}_1^\top)]=\mathbb{E}[\|\mathbf{G}\mathbf{e}_1^\top\|_F^2]=\mathbb{E}[\|\nabla_{\mathbf{W}_{\mathrm{skip}}}\mathcal{L}\|_F^2]$.
+\end{IEEEproof}
+
+Across $100$ random seeds (Fig.~\ref{fig:skip_kinematics}(a)), $\mathrm{rank}(\mathbf{P}_\perp\mathbf{W}_1)$ equaled $d$ in $100/100$ trials ($20$ HW, $10$ AV); at $c=21.5$, LayerNorm difference vanished to $9.62\times 10^{-12}$ (exact $0.0$ at $c=1$, $\epsilon=10^{-12}$ floor at extreme $c$) for $\mathbf{b}_1=\mathbf{0}$ versus $4.2588$ for generic $\mathbf{b}_1\neq\mathbf{0}$ (with the $\epsilon=10^{-12}$ floor visible at extreme $c$); and the empirical median Frobenius gradient ratio $\|\nabla_{\mathbf{W}_{\mathrm{skip}}}\mathcal{L}\|_F/\|\nabla_{\mathbf{W}_{\mathrm{enc}}}\mathcal{L}\|_F$ was $0.815$ (10th--90th pct.: $[0.677,1.010]$) on highway and $0.837$ ($[0.667,1.131]$) on Avenue, confirming near-unity short-circuiting of training gradients directly past the bottleneck.
+
+\begin{theorem}[Shift Erasure, Blur Inversion, Seam Bias, Pairing Error, and Quantile Constancy]
+Let $z_c(v)=(v-\mathrm{med}_c)/\mathrm{IQR}_c$ be independent per-corpus robust scaling on $c\in\{\mathcal{A},\mathcal{B}\}$, let $r_{\mathrm{vis}}=\frac{1}{2}(1-z_{\mathrm{con}})+\frac{1}{2}z_{\mathrm{lap}}$ where $z_{\mathrm{lap}}$ scales Laplacian variance $\mathrm{Var}(\nabla^2 I)$, let $\theta\sim\mathrm{vonMises}(\mu_\theta,\kappa_{\mathrm{vM}})$ modulo $2\pi$, and let two vehicles traverse a lane at speed $v_0$ separated by arrival lag $\Delta t>0$. Then: (a)~any additive corpus shift $\Delta\mu$ vanishes identically under $z_{\mathcal{B}}$; (b)~optical sharpening raises $r_{\mathrm{vis}}$; (c)~arithmetic averaging of $\theta$ on $[0,2\pi)$ induces an $O(\pi)$-scale bias near the $0/2\pi$ seam while remaining unbiased near $\pi$; (d)~unaligned pairing $p_i[k]-p_j[k]$ eliminates true headway lag $v_0\Delta t$, collapsing distance toward zero regardless of $\Delta t$; (e)~$U_{\mathrm{flow}}=\mathrm{clip}(1-\sigma_{\mathrm{sp}}/\mu,0,1)\equiv 0$ whenever $\sigma_{\mathrm{sp}}/\mu\ge 1$; and (f)~for $M$ distinct continuous window errors, the weighted $P_{90}$ term $q_{\mathrm{P}90}=0.10\cdot M^{-1}\sum_{m=1}^M\mathbf{1}[e_m>\mathrm{P}_{90}(\mathbf{e})]=0.010+O(M^{-1})$ independently of anomaly severity.
+\end{theorem}
+
+\begin{IEEEproof}
+For~(a), shifting $\mathcal{B}$ by $\Delta\mu$ maps $\mathrm{med}_{\mathcal{B}}\mapsto\mathrm{med}_{\mathcal{B}}+\Delta\mu$ while leaving $\mathrm{IQR}_{\mathcal{B}}$ invariant, canceling $\Delta\mu$ identically. For~(b), optical blur attenuates high-frequency spatial gradients, lowering $\mathrm{Var}(\nabla^2 I)$, so $\partial r_{\mathrm{vis}}/\partial\mathrm{Var}(\nabla^2 I)=+1/(2\,\mathrm{IQR}_{\mathrm{lap}})>0$. For~(c), when $\mu_\theta=0$, symmetry places half the mass at $\varepsilon>0$ and half at $2\pi-\varepsilon$; the arithmetic expectation equals $\pi$ rather than $0$, producing an error of $|\pi-\mu_\theta|=\pi$ ($180^\circ$) even as $\kappa_{\mathrm{vM}}\to\infty$, whereas circular $\mathrm{atan2}(\sum\sin\theta,\sum\cos\theta)$ yields $0$ identically~\cite{mardia2000}. For~(d), true synchronized spacing satisfies $|x_i(t)-x_j(t)|=|(v_i-v_j)t+v_j\Delta t|$, whereas relative-index pairing evaluates $|v_i k-v_j k|=|v_i-v_j|k$, deleting the physical headway term $v_j\Delta t$ identically. For~(e), $\sigma_{\mathrm{sp}}/\mu\ge 1$ forces $1-\sigma_{\mathrm{sp}}/\mu\le 0$ ($\bar{\sigma}_{\mathrm{sp}}/\bar{\mu}=2.7812/1.3578=2.0483$ on WSDOT, producing $0.0000\pm 0.0000$ across all $254$ clips). For~(f), any standard empirical $90$-th percentile estimator leaves between $\lfloor 0.10M\rfloor-1$ and $\lceil 0.10M\rceil$ strictly distinct values above $\mathrm{P}_{90}(\mathbf{e})$, fixing the unweighted ratio at $0.10+O(M^{-1})$ and the $0.10$-weighted term inside the composite score at $0.010+O(M^{-1})$.
+\end{IEEEproof}
+
+Fig.~\ref{fig:skip_kinematics}(b) confirms Theorem~2(c) across $500$ draws of $N=200$ angles: at $\kappa_{\mathrm{vM}}=10$, arithmetic averaging errs by $170.4^\circ$ at the $0/2\pi$ seam versus $1.04^\circ$ at $\mu_\theta=\pi$. Fig.~\ref{fig:skip_kinematics}(c) confirms Theorem~2(d) across $2{,}000$ vehicle pairs ($v_{\mathrm{norm}}=0.032$ frame-widths/step, $8\%$ speed jitter): at lag $\Delta t=14$ strided frames, synchronized minimum headway is $0.43$ frame-widths whereas asynchronous pairing reports $0.000$, triggering $100\%$ phantom near-misses beneath a $0.05$ gate.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig14_Skip_Bypass_and_Kinematics_Theory.pdf}
+\caption{Controlled quantitative validation of Theorems~1 and~2. (a) LayerNorm radial-scale invariance error across $100$ random seeds ($d=20, h_1=96$), contrasting exact scale erasure at $\mathbf{b}_1=\mathbf{0}$ (down to the $\epsilon=10^{-12}$ stability floor) against generic bias $\mathbf{b}_1\neq\mathbf{0}$ ($4.26$ at $c=21.5$) with skip-to-encoder gradient ratios $0.82$ (HW) and $0.84$ (AV). (b) Von Mises arithmetic-mean error across $\kappa_{\mathrm{vM}}\in[0.5,20]$: $170.4^\circ$ near-reversal at the $0/2\pi$ seam versus $1.04^\circ$ at $\pi$. (c) Synchronized versus asynchronous $p_i[k]-p_j[k]$ minimum headway across arrival lags $\Delta t\in[0,30]$, manufacturing $100\%$ phantom collisions below $0.05$.}
+\label{fig:skip_kinematics}
+\end{figure*}
+
+\begin{theorem}[Double-Descent Spike, GBDT Optimism, and Confounded Ablation Decomposition]
+Let a tabular learner fit $n_{\mathrm{tr}}$ observations in $\mathbb{R}^p$ with $p>n_{\mathrm{tr}}$, compared against a baseline in $\mathbb{R}^{p_0}$ ($p_0<p$) using a different estimator family $\mathcal{E}_1\neq\mathcal{E}_0$. Then: (a)~$\mathbf{X}_{\mathrm{tr}}\mathbf{w}=\mathbf{y}_{\mathrm{tr}}$ has nullspace dimension at least $p-n_{\mathrm{tr}}$ ($p-n_{\mathrm{tr}}+1$ with intercept $w_0$), and under isotropic Gaussian design the minimum-norm OLS variance diverges as $(1-p/n_{\mathrm{tr}})^{-1}$ near $p/n_{\mathrm{tr}}=1$~\cite{belkin2019,hastie2022}; (b)~any metric difference decomposes identically as
+\begin{equation}
+\Delta M_{\mathrm{tot}} = \underbrace{\bigl[M(p,\mathcal{E}_0)-M(p_0,\mathcal{E}_0)\bigr]}_{\Delta M_{\mathrm{feat}}} + \underbrace{\bigl[M(p,\mathcal{E}_1)-M(p,\mathcal{E}_0)\bigr]}_{\Delta M_{\mathrm{conf}}},
+\label{eq:decomp}
+\end{equation}
+forbidding sole feature attribution whenever $|\Delta M_{\mathrm{conf}}|>0$; and (c)~for a deep boosted-tree surrogate evaluated in-sample on $n=254$ rows with $s$ true signal dimensions and $p-s$ pure-noise dimensions, in-sample $R^2_{\mathrm{tr}}\to 1$ while out-of-fold $R^2_{\mathrm{CV}}$ decays and the fraction of split importance assigned to noise dimensions rises monotonically with $(p-s)/p$.
+\end{theorem}
+
+\begin{IEEEproof}
+Part~(a) follows from rank-nullity: $\mathrm{rank}(\mathbf{X}_{\mathrm{tr}})\le n_{\mathrm{tr}}<p$ gives $\dim(\ker\mathbf{X}_{\mathrm{tr}})\ge p-n_{\mathrm{tr}}$; appending $\mathbf{1}$ increases column count without raising rank above $n_{\mathrm{tr}}$, yielding nullspace dimension at least $p-n_{\mathrm{tr}}+1$. The asymptotic Marchenko--Pastur edge yields the $(1-\gamma)^{-1}$ variance pole at $\gamma=p/n_{\mathrm{tr}}\to 1$~\cite{hastie2022}, whereas Ridge regularization $(\mathbf{X}_{\mathrm{tr}}^\top\mathbf{X}_{\mathrm{tr}}+\lambda\mathbf{I})^{-1}$ bounds the smallest eigenvalue below by $\lambda>0$. In 5-fold CV at $N=254$, $n_{\mathrm{tr}}\in\{203,204\}$ places $211\mathrm{D}$ at $p/n_{\mathrm{tr}}\in[1.0343,1.0394]$ (and $1.227$ inside \texttt{MLPClassifier}'s $15\%$ internal split). Part~(b) is the exact telescoping identity~\eqref{eq:decomp}. Substituting logged Macro-F1 values---$M(82,\mathrm{LGB})=0.3504$, $M(211,\mathrm{LGB})=0.3728$, and $M(211,\mathrm{Meta}_{\mathrm{bal}})=0.4155$---gives $\Delta M_{\mathrm{feat}}=+0.0224$ ($34.4\%$) and $\Delta M_{\mathrm{conf}}=+0.0427$ ($65.6\%$): nearly two-thirds of the headline gain stems from balanced stacking (with duplicate LightGBM columns) rather than weather embeddings. Part~(c) reflects high-capacity tree memorization of residual variance across extraneous coordinates~\cite{varma2006}.
+\end{IEEEproof}
+
+Fig.~\ref{fig:power_surface}(a) validates Theorem~3(a) across $200$ Monte Carlo seeds ($n_{\mathrm{tr}}=203, 15$ true sparse signal axes): minimum-norm OLS test MSE jumps $16.9\times$ from $0.420$ at $82\mathrm{D}$ ($0.404\times$) to $7.097$ at $211\mathrm{D}$ ($1.039\times$, peaking near $6{,}000$ at $p=n_{\mathrm{tr}}$), whereas Ridge ($\lambda=1.0$) collapses MSE to $0.303$ ($23.4\times$ lower). Fig.~\ref{fig:power_surface}(b) validates Theorem~3(c) across $12$ seeds ($n=254, s=12$ true features, $200$ trees, depth $5$): at $p=211$, in-sample $R^2_{\mathrm{tr}}=0.9999$ masks out-of-fold $R^2_{\mathrm{CV}}=0.298$ (a $+0.702$ optimism gap) while routing $57.0\%$ of tree split importance onto \emph{pure noise}---mechanically reproducing the audited $R^2_{\mathrm{tr}}=0.9958$ run where tail weather PCs (\texttt{emb\_52, 107, 117, 119, 121}) captured $48.2\%$ of in-sample SHAP despite ranking below uniform expectation.
+
+\begin{theorem}[Macro-F1 vs. Ordinal-Cost Paradox Under Inverse-Prior Reweighting]
+For a four-tier ordinal task ($y\in\{0,1,2,3\}$) with strictly decreasing priors $\pi_0>\pi_1>\pi_2>\pi_3$, weighting class $k$ by $w_k\propto\pi_k^{-\gamma}$ ($\gamma>0$) replaces posterior maximization $\arg\max_k P(y=k\mid\mathbf{x})$ with tilted likelihood maximization $\arg\max_k \pi_k^{-\gamma}P(y=k\mid\mathbf{x})$. Whenever borderline intermediate-tier densities overlap the minority tier, raising $\gamma$ toward $1$ lifts unweighted minority recall $R_3$ (and Macro-F1 locally) while monotonically increasing $\mathrm{FDR}_3$, $\mathrm{FPR}_3$, severe jump rate $J_{\ge 2}$, linear $\mathrm{MAE}_{\mathrm{ord}}$, and quadratic $\mathrm{MSE}_{\mathrm{ord}}$.
+\end{theorem}
+
+\begin{IEEEproof}
+Under WSDOT~v2 priors $(\pi_0,\pi_1,\pi_2,\pi_3)=(137,72,30,15)/254$, setting $\gamma=1$ multiplies the effective odds ratio favoring \texttt{CRIT} over \texttt{LOW} by $\pi_0/\pi_3=9.13\times$. Reassigning borderline \texttt{LOW} or \texttt{MED} observations into \texttt{CRIT} incurs $L_1$ penalty $3$ or $2$ (and $L_2$ penalty $9$ or $4$), raising $\mathrm{MAE}_{\mathrm{ord}}$, $\mathrm{MSE}_{\mathrm{ord}}$, and $J_{\ge 2}$ directly. Because Macro-F1 weights the $15$-clip \texttt{CRIT} class equally with the $137$-clip \texttt{LOW} class ($1/4$ each), modest $R_3$ gains outweigh steep majority-precision losses until $\mathrm{FDR}_3$ saturates.
+\end{IEEEproof}
+
+\begin{corollary}[CORAL Rank-Consistency and Non-Crossing Guarantee]
+Training $K-1=3$ cumulative binary heads $P(y>k\mid\mathbf{x})=\sigma(\mathbf{w}^\top\mathbf{h}(\mathbf{x})+b_k)$ with shared weight vector $\mathbf{w}$ and ordered biases $b_0\ge b_1\ge b_2$ (CORAL~\cite{cao2020}) strictly prevents non-monotonic tier crossings ($P(y>k+1\mid\mathbf{x})\le P(y>k\mid\mathbf{x})\;\forall\mathbf{x}$), permitting direct Bayes-$L_1$ or Bayes-$L_2$ decoding without inverse-prior distortion.
+\end{corollary}
+
+Table~\ref{tab:ordinal_pareto} and Fig.~\ref{fig:ordinal_collision}(a) solve the exact Bayes decision frontier via $120{,}000$ draws calibrated to exact WSDOT~v2 priors ($\mu=[0,1.05,1.85,2.45], \sigma=0.85$). Raising $\gamma$ from $0$ to $1$ nudges Macro-F1 by only $+0.003$ ($0.481\to 0.484$) while surging $\mathrm{FDR}_3$ from $47.7\%$ to $66.3\%$, $\mathrm{FPR}_3$ $5.2\times$ ($1.5\%\to 7.8\%$), $\mathrm{MAE}_{\mathrm{ord}}$ $+19.1\%$, and $\mathrm{MSE}_{\mathrm{ord}}$ $+23.0\%$. By contrast, Bayes-$L_2$ decoding slashes $\mathrm{FDR}_3$ to $31.5\%$, $\mathrm{FPR}_3$ to $0.3\%$, and $J_{\ge 2}$ to $3.2\%$ with superior QWK ($0.650$). The audited $211\mathrm{D}$ meta-stack fares \emph{strictly worse than predicting constant \texttt{LOW}} on $\mathrm{MAE}_{\mathrm{ord}}$ ($0.724$ vs. $0.697$), $\mathrm{MSE}_{\mathrm{ord}}$ ($1.370$ vs. $1.287$), and $J_{\ge 2}$ ($22.0\%$ vs. $17.7\%$).
+
+\begin{table*}[!t]
+\centering
+\caption{Exact Bayes-Optimal Ordinal Policies ($N=120{,}000$ MC, WSDOT~v2 Priors $137/72/30/15$) vs. Audited Models}
+\label{tab:ordinal_pareto}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}YC{1.15cm}C{1.20cm}C{1.15cm}C{1.15cm}C{1.20cm}C{1.20cm}C{1.15cm}C{1.10cm}@{}}
+\toprule
+Decision Policy / Model & Acc. & Macro-F1 & $\mathrm{FDR}_3$ & $\mathrm{FPR}_3$ & $\mathrm{MAE}_{\mathrm{ord}}$ & $\mathrm{MSE}_{\mathrm{ord}}$ & $J_{\ge 2}$ & $\kappa_q$ (QWK) \\
+\midrule
+Bayes 0-1 Acc. ($\gamma=0.0$) & $0.646$ & $0.481$ & $47.7\%$ & $1.5\%$ & $0.403$ & $0.508$ & $4.7\%$ & $0.638$ \\
+Bayes Inv.-Prior ($\gamma=1.0$) & $0.588$ & $0.484$ & $66.3\%$ & $7.8\%$ & $0.480$ & $0.625$ & $6.5\%$ & $0.667$ \\
+Bayes-$L_1$ (Median / MAE) & $0.641$ & $0.477$ & $40.5\%$ & $0.7\%$ & $\mathbf{0.399}$ & $0.481$ & $3.8\%$ & $0.650$ \\
+Bayes-$L_2$ (MSE / QWK opt.) & $0.629$ & $0.463$ & $\mathbf{31.5\%}$ & $\mathbf{0.3\%}$ & $0.404$ & $\mathbf{0.472}$ & $\mathbf{3.2\%}$ & $0.650$ \\
+Constant \texttt{LOW} floor (MC / exact) & $0.540$ & $0.175$ & --- & $0.0\%$ & $0.697$ & $1.287$ & $17.7\%$ & $0.000$ \\
+\midrule
+Audited $82\mathrm{D}$ Meta-Stack (recon. CM) & $0.638$ & $0.305$ & ---* & $0.0\%$ & $0.465$ & $0.693$ & $9.1\%$ & $0.365$ \\
+Audited $211\mathrm{D}$ Meta-Stack (exact) & $0.547$ & $0.416$ & $\mathbf{87.0\%}$ & $\mathbf{16.7\%}$ & $\mathbf{0.724}$ & $\mathbf{1.370}$ & $\mathbf{22.0\%}$ & $0.406$ \\
+\bottomrule
+\end{tabularx}
+\tabnote{*Audited $82\mathrm{D}$ Meta-Stack predicted \texttt{CRIT} $0$ times ($\mathrm{TP}_3=\mathrm{FP}_3=0$, \texttt{FDR} undefined). Exact constant-\texttt{LOW} values on $N=254$ are $177/254=0.6969$ and $327/254=1.2874$.}
+\end{table*}
+
+\begin{theorem}[Generalized Partial Cache-Collision AUC Ceiling]
+Suppose a benchmark contains $n_0$ normal training clips $\{1,\dots,n_0\}$ and $n_1\ge n_0$ anomalous testing clips $\{1,\dots,n_1\}$ cached by bare basename \texttt{cache/\{id\}.npy} with an existence skip. If the first $k\in[0,n_0]$ testing clips inherit exact training-normal vectors while the remaining $n_1-k$ testing clips rank cleanly above all training normals, the exact maximum achievable tie-adjusted ROC-AUC is
+\begin{equation}
+\mathrm{AUC}_{\max}(k) = 1 - \frac{k}{2n_1}.
+\label{eq:auc_ceil}
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+Among all $n_0 n_1$ normal--anomaly pairs, the $k$ colliding test clips yield $k n_0$ pairs comparing identical distributions (normal-train vs. normal-test), whose tie-adjusted symmetry contribution is exactly $k n_0 / 2$ ($\mathrm{AUC}=0.50$). At most the remaining $(n_1-k)n_0$ non-colliding pairs can be ranked correctly. Dividing by $n_0 n_1$ gives $(k n_0/2 + (n_1-k)n_0)/(n_0 n_1) = 1 - k/(2n_1)$. On CUHK Avenue ($n_0=16, n_1=21, k=16$, $\rho=76.2\%$),~\eqref{eq:auc_ceil} yields $\mathrm{AUC}_{\max}(16)=208/336=0.6190$. Observed Phase~5~v1 AUC $=168/336=0.5000$ decomposes exactly into $128/256$ colliding ties (verified verbatim via \texttt{01.avi} normal $\equiv$ test \texttt{mag=0.208}, \texttt{inst=0.028}) plus $40/80$ ($0.5000$) non-colliding pairs.
+\end{IEEEproof}
+
+\begin{corollary}[Window-Level Pseudo-Replication and Effective Sample Size]
+When $n=N\bar{m}$ overlapping windows from $N$ video clips exhibit mean intraclass correlation $\mathrm{ICC}\in[0,1]$, the Kish design effect~\cite{kish1965} is $\mathrm{DEFF}=1+(\bar{m}-1)\mathrm{ICC}$, shrinking effective sample size to $N_{\mathrm{eff}}=n/\mathrm{DEFF}$ and expanding naive i.i.d. standard errors by $\sqrt{\mathrm{DEFF}}$.
+\end{corollary}
+
+\begin{corollary}[Base-Rate $F_1(0)$ Trap and Random-Load Inflation]
+Predicting every clip positive ($\tau=0$) yields trivial $F_1(0)=2n_1/(2n_1+n_0)=2r/(1+r)$, where $r=n_1/(n_0+n_1)$. On Avenue ($16/21$), $F_1(0)=42/58=0.724138$, matching the logged ``Best F1 $=0.7241$ at threshold $0.000$'' to four decimals. Separately, deserializing with \texttt{strict=False} leaves parameters at random initialization, inflating reconstruction MSE $\approx 10$--$80\times$ ($0.031\to 0.66$--$2.50$) and saturating fixed threshold rules at \texttt{CRITICAL}.
+\end{corollary}
+
+\begin{theorem}[Finite-Sample Power Floors for Paired ITS Benchmarks]
+For two-sided $\alpha=0.05$ and power $1-\beta=0.80$ ($z_{\mathrm{sum}}=z_{0.975}+z_{0.80}=2.8016$), distinguishing paired correlated ROC-AUCs differing by $\Delta>0$ at class ratio $\pi=n_0/N$ and inter-model correlation $r$ requires minimum total clips $N^*$ satisfying
+\begin{equation}
+z_{\mathrm{sum}}\sqrt{V_1(N^*)+V_2(N^*)-2r\sqrt{V_1(N^*)V_2(N^*)}} \le \Delta,
+\label{eq:nstar}
+\end{equation}
+where $V_j(N)$ denotes Hanley--McNeil variance~\cite{hanley1982,obuchowski1997} at sample size $N$, and distinguishing a single-proportion accuracy lift $p_1-p_0=\Delta_{\mathrm{acc}}$ above majority floor $p_0$ requires $N^*\ge\bigl[(z_{0.975}\sqrt{p_0(1-p_0)}+z_{0.80}\sqrt{p_1(1-p_1)})/\Delta_{\mathrm{acc}}\bigr]^2$.
+\end{theorem}
+
+\begin{IEEEproof}
+Equation~\eqref{eq:nstar} follows directly from the asymptotic normality of $\widehat{\mathrm{AUC}}_1-\widehat{\mathrm{AUC}}_2$ under correlated variance $\mathrm{Var}(\hat{A}_1-\hat{A}_2)=V_1+V_2-2r\sqrt{V_1 V_2}$~\cite{delong1988,obuchowski1997}. The binomial floor inverts the Wald/score power equation under $H_0:p=p_0$ versus $H_1:p=p_1$.
+\end{IEEEproof}
+
+Fig.~\ref{fig:ordinal_collision}(b)--(c) and Fig.~\ref{fig:power_surface}(c) confirm Theorems~5--6: at modest $\mathrm{ICC}=0.25$ across $5{,}795$ Avenue windows ($\bar{m}=156.6$), $\mathrm{DEFF}=39.9$ collapses $N_{\mathrm{eff}}$ to $145.2$ and inflates the 95\% CI width $6.3\times$ ($0.030\to 0.188$); distinguishing \texttt{OneCycleLR Combined} ($0.8899$) from \texttt{CosineLR Combined} ($0.8065$, $\Delta=0.0834$) requires $N^*=175$ clips at $r=0.5$ ($4.7\times$ Avenue) and $78$ at $r=0.8$; and detecting a $+5.51$\,pp WSDOT gain requires $N^*=637$ clips ($2.5\times$ WSDOT), rising to $2{,}159$ clips for a $+3.0$\,pp gain.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig15_Ordinal_Pareto_and_Collision_Surface.pdf}
+\caption{Controlled validation of Theorems~4 and~5. (a) Exact Bayes Pareto sweep ($w_k\propto\pi_k^{-\gamma}$, $120{,}000$ draws at WSDOT~v2 priors) showing flat Macro-F1 alongside steeply rising $\mathrm{FDR}_3$ and $\mathrm{MAE}_{\mathrm{ord}}$; audited $211\mathrm{D}$ markers exceed both constant-\texttt{LOW} error and the $66.3\%$ Bayes-optimal ceiling. (b) Generalized partial cache-collision ceiling $\mathrm{AUC}_{\max}(k)=1-k/(2n_1)$ on CUHK Avenue ($n_0=16, n_1=21$) pinning Phase~5~v1 ($k=16$, ceiling $0.619$, obs. $0.500$). (c) Kish design-effect collapse of $n=5{,}795$ correlated Avenue windows into effective clips $N_{\mathrm{eff}}$ (left) and cluster-adjusted 95\% CI width (right).}
+\label{fig:ordinal_collision}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig16_Power_SampleSize_and_Surrogate_Optimism.pdf}
+\caption{Controlled validation of Theorems~3 and~6. (a) $200$-seed double-descent sweep ($n_{\mathrm{tr}}=203$): unregularized OLS explodes to $\mathrm{MSE}=7.097$ at $211\mathrm{D}$ ($1.039\times$, peaking near $6{,}000$ at $p=n_{\mathrm{tr}}$), whereas Ridge ($\lambda=1.0$) holds MSE at $0.303$. (b) GBDT in-sample $R^2_{\mathrm{tr}}$ versus 5-fold CV $R^2_{\mathrm{CV}}$ ($n=254$, $12$ true features, $p-12$ noise), pinpointing the audited $0.996$ versus $0.461$ split and $57.0\%$ noise-feature importance at $p=211$. (c) Minimum required clips $N^*(r,\Delta)$ for $80\%$ power across correlated Avenue ROC comparisons versus actual $N=37$.}
+\label{fig:power_surface}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig10_Failure_Circuits_and_Blueprint.pdf}
+\caption{Orthogonal CAD comparison between (A)~the four verified structural failure circuits---linear \texttt{skip\_proj} bypass, silent \texttt{strict=False} random-weight loading, $p/n_{\mathrm{tr}}>1$ confounded ablation with \texttt{CRIT} $\mathrm{FDR}=87.0\%$, and flat-directory cache collision plus stride asymmetry---and (B)~the six-gate remediated architecture formalized in Section~VIII.}
+\label{fig:circuits}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/Fig13_Theory_Verification.pdf}
+\caption{Empirical benchmark anchor linking Theorems~3 and~6 to audited points. (a)~25-seed minimum-norm interpolation check ($n_{\mathrm{tr}}=203$) pinning $82\mathrm{D}$ ($0.40\times$, $\mathrm{MSE}=0.41$) and $211\mathrm{D}$ ($1.04\times$, $\mathrm{MSE}=6.92$). (b)~Avenue $80\%$-power MDE curve and exact two-sided Hanley--McNeil $p$-sensitivity comparing overwritten \texttt{OneCycleLR} ($0.9643$) against \texttt{CosineAnnealingLR} ($0.7946$) across inter-model correlation $r$.}
+\label{fig:theory_verif}
+\end{figure*}
+
+\section{Complete Empirical Re-Evaluation and Statistical Power}
+
+We now re-evaluate every logged experimental output using exact finite-sample intervals, exact DP permutation tests, ordinal cost geometry, cluster-adjusted design effects, and minimum detectable effects.
+
+\subsection{Weather Classification, Double-Inverse Weighting, and Zero-Shot Shift}
+
+In EfficientNet-B0~v1 ($N_{\mathrm{val}}=206$, DAWN only), training accuracy climbed to $0.9829$ while validation accuracy peaked at $0.8447$ ($174/206$, 95\% Wilson CI $[0.7889,0.8878]$) and ended at $0.8155$---a $+16.7$\,pp overfitting gap after epoch~3 (validation loss rose from $0.5221$ to $0.8409$). Version~v2 narrowed that gap using CutMix/Mixup, progressive unfreezing, and double-inverse class weighting (\textbf{B16}), reaching accuracy $0.8828$ ($226/256$, $[0.8376,0.9167]$), Macro-F1 $0.8817$, and Cohen's $\kappa=0.8527$ ($\mathrm{SE}=0.0252$) on the single evaluated checkpoint \texttt{top\_k[0]}.
+
+Table~\ref{tab:wx_perclass} and Fig.~\ref{fig:wx_curves} expose two structural effects. First, ``clear'' achieved $98.0\%$ recall ($49/50$) and $92.5\%$ precision ($49/53$) despite unfiltered nighttime and rainy frames; separating BDD100K origin from DAWN yields exact Fisher $\mathrm{OR}=2{,}474.5$ ($p=1.18\times 10^{-46}$), confirming acquisition-source separability rather than clean meteorological discrimination. Second, \texttt{Fog}$\leftrightarrow$\texttt{Rain} accounts for $16/30$ errors ($11$ fog as rain vs. $5$ rain as fog; two-sided binomial $p=0.2101$), reflecting genuine visual ambiguity rather than directional bias. Zero-shot transfer onto $254$ overcast Seattle I-5 clips collapsed to $241$ rain ($94.9\%$, $[91.4\%,97.0\%]$), $13$ snow ($5.1\%$, $[3.0\%,8.6\%]$), and $0$ clear/fog/sand ($[0.0\%,1.5\%]$), pushing every clip into the severe bucket (mean $s_{\mathrm{adv}}=0.863$ via~\eqref{eq:sadv}) and triggering the hardcoded fallback multiplier $\times 1.044$ (\textbf{B17}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig4_Weather_Dynamics_and_CM.pdf}
+\caption{Weather classification training dynamics and confusion structure. (a)~Exact logged checkpoint accuracies comparing EfficientNet-B0~v1 ($+16.7$\,pp gap at epoch~15) against v2 three-stage unfreezing (final single-checkpoint \texttt{top\_k[0]} top-1 $=0.8828$). (b)~Validation confusion matrix for v2 ($N=256$, $\kappa=0.8527$), isolating \texttt{Fog}$\leftrightarrow$\texttt{Rain} ambiguity ($16/30=53.3\%$ of errors) and near-perfect separation of BDD100K ``clear'' ($49/50=98\%$; Fisher $\mathrm{OR}=2{,}475$).}
+\label{fig:wx_curves}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Per-Class Weather Validation Metrics With 95\% Wilson Score Intervals (v1: $N=206$; v2: $N=256$)}
+\label{tab:wx_perclass}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}L{2.15cm}L{1.90cm}C{1.15cm}YYC{1.10cm}C{1.05cm}C{1.10cm}@{}}
+\toprule
+Version & Class & Support ($n$) & Precision [95\% CI] & Recall [95\% CI] & Spec. & F1 & MCC \\
+\midrule
+v1 (DAWN) & Fog & $21$ & $0.57$ (2-dec.) & $0.571$ $[0.365, 0.755]$ & --- & $0.57$ & --- \\
+v1 (DAWN) & Haze & $39$ & $0.70$ (2-dec.) & $0.769$ $[0.617, 0.874]$ & --- & $0.73$ & --- \\
+v1 (DAWN) & Rain & $40$ & $0.85$ (2-dec.) & $0.825$ $[0.681, 0.913]$ & --- & $0.84$ & --- \\
+v1 (DAWN) & Sandstorm & $65$ & $0.97$ (2-dec.) & $0.908$ $[0.813, 0.957]$ & --- & $0.94$ & --- \\
+v1 (DAWN) & Snow & $41$ & $0.95$ (2-dec.) & $0.976$ $[0.874, 0.996]$ & --- & $0.96$ & --- \\
+\midrule
+v2 (DAWN+BDD) & Clear (BDD*) & $50$ & $0.925$ $[0.821, 0.970]$ & $0.980$ $[0.895, 0.996]$ & $0.981$ & $0.951$ & $0.940$ \\
+v2 (DAWN+BDD) & Fog (f+h+m) & $60$ & $0.836$ $[0.717, 0.911]$ & $0.767$ $[0.646, 0.856]$ & $0.954$ & $0.800$ & $0.742$ \\
+v2 (DAWN+BDD) & Rain & $40$ & $0.733$ $[0.590, 0.840]$ & $0.825$ $[0.681, 0.913]$ & $0.944$ & $0.776$ & $0.734$ \\
+v2 (DAWN+BDD) & Sand & $65$ & $0.967$ $[0.886, 0.991]$ & $0.892$ $[0.794, 0.947]$ & $0.990$ & $0.928$ & $0.906$ \\
+v2 (DAWN+BDD) & Snow & $41$ & $0.930$ $[0.814, 0.976]$ & $0.976$ $[0.874, 0.996]$ & $0.986$ & $0.952$ & $0.943$ \\
+\bottomrule
+\end{tabularx}
+\tabnote{*BDD100K ``clear'' contained unfiltered nighttime and rainy dashcam scenes (Fisher $\mathrm{OR}=2{,}474.5$ vs. DAWN). v1 logged precision to two decimals only.}
+\end{table*}
+
+\subsection{Highway Detection, Tracking, and Optical-Flow Descriptors}
+
+Across $254$ WSDOT clips, YOLOv8s logged $112{,}985$ detections ($90{,}431$ cars, $17{,}862$ trucks, $4{,}546$ buses, $145$ persons, $1$ motorcycle), averaging $8.5\pm 5.4$ vehicles/frame ($62$ LOW, $86$ MED, $64$ HIGH, $42$ CRIT). Fig.~\ref{fig:hw_kinematics} overlays raw detections, cross-lane Hungarian ID switches under the fixed $0.15$ gate without Kalman prediction, and Farneb\"ack flow alongside the asynchronous $p_i[k]-p_j[k]$ bug schematic. Table~\ref{tab:flow_stats} confirms exact zero variance on \texttt{flow\_uniformity} ($0.0000\pm 0.0000$) and flags the \texttt{avg\_v.max()=19} logging defect.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig5_Highway_Detection_and_Kinematics.pdf}
+\caption{WSDOT I-5 highway detection, tracking, and dense flow audit ($N=254$). (a)~Extracted overlays showing YOLOv8s detections ($20$ visible vehicles despite summary \texttt{avg\_v.max()=19}), non-Kalman \texttt{CentroidTracker} cross-lane jumps, and Farneb\"ack HSV flow ($t=18$). (b)~Congestion-tier counts and class mix ($112{,}985$ detections). (c)~Schematic of asynchronous $p_i[k]-p_j[k]$ pairing alongside speed ($2\times$), acceleration ($\Delta t$), circular-mean, and zero-variance uniformity defects.}
+\label{fig:hw_kinematics}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{WSDOT I-5 Detection, Tracking, and Flow Descriptors ($N=254$)}
+\label{tab:flow_stats}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}L{2.52cm}C{1.88cm}YC{1.25cm}@{\hspace{9pt}}L{2.55cm}C{1.88cm}YC{1.28cm}@{}}
+\toprule
+Descriptor & Mean $\pm$ SD & Range [Min, Max] & Status & Descriptor & Mean $\pm$ SD & Range [Min, Max] & Status \\
+\midrule
+Vehicles / frame & $8.5 \pm 5.4$ & Mean max $= 19$* & Log bug* & \texttt{max\_flow\_change} & $2.2306 \pm 1.3589$ & --- & Clean \\
+Total tracks / clip & $28.0$ ($7{,}116$ sum) & Len mean $13.8$, max $53$ & No Kalman & \texttt{flow\_jerk} & $0.2450 \pm 0.1169$ & --- & Top MI \\
+\texttt{mean\_flow\_mag} & $1.3578 \pm 0.4472$ & $[0.2008, 2.7385]$ & Clean & \texttt{instability\_ratio} & $0.0466 \pm 0.0160$ & --- & Clean \\
+\texttt{std\_flow\_mag} & $0.5860 \pm 0.2424$ & --- & Clean & \texttt{spatial\_flow\_std} & $2.7812 \pm 0.8922$ & --- & Clean \\
+\texttt{max\_flow\_mag} & $3.4131 \pm 1.3151$ & --- & Clean & \texttt{horiz\_flow\_ratio} & $0.4776 \pm 0.0132$ & --- & Clean \\
+\texttt{dir\_consistency} & $0.9852 \pm 0.0196$ & --- & Angle wrap & \texttt{flow\_uniformity} & $\mathbf{0.0000 \pm 0.0000}$ & $[0.0000, 0.0000]$ & Degenerate \\
+\texttt{dir\_entropy} & $1.7192 \pm 0.4391$ & --- & Clean & \texttt{high\_motion\_ratio} & $0.0307 \pm 0.0306$ & --- & Clean \\
+\texttt{flow\_instability} & $0.2853 \pm 0.1348$ & --- & Clean & \multicolumn{4}{c}{} \\
+\bottomrule
+\end{tabularx}
+\tabnote{*Logged \texttt{int(avg\_v.max())}=19 rather than peak single-frame count ($\ge 20$).}
+\end{table*}
+
+\subsection{Temporal Autoencoder Convergence, Exact DP \texorpdfstring{$p$}{p}-Values, and CUHK Avenue}
+
+Fig.~\ref{fig:temp_ae} compares exact logged training losses under \texttt{OneCycleLR}~\cite{smith2019onecycle} versus the overwriting \texttt{CosineAnnealingLR}~\cite{loshchilov2017} schedule alongside anomaly-to-normal mean score ratios on CUHK Avenue. On WSDOT ($756$ windows), \texttt{OneCycleLR} converged $3.4\times$ lower ($0.009026$ vs. $0.031035$), shifting mean scores from $0.1096$ to $0.3177$. On Avenue ($1{,}727$ windows), \texttt{OneCycleLR} achieved $7.58\times$ separation ($0.5017$ vs. $0.0662$), whereas \texttt{CosineAnnealingLR} compressed separation to $3.37\times$ ($0.3404$ vs. $0.1011$). By contrast, the collided flow run ($1.04\times$, $0/10$ Welch $t$-tests significant) and random-weight stride-asymmetric run ($1.10\times$) yielded negligible separation, while the skip-bypass AE memorized normal training clips to MSE $0.00554$ versus $1.70997$ ($308.66\times$).
+
+Fig.~\ref{fig:avenue_forest} and Table~\ref{tab:avenue_all} present all $12$ audited Avenue ROC-AUCs with Hanley--McNeil 95\% CIs and exact two-sided dynamic-programming Mann--Whitney $U$ permutation $p$-values (computed over the exact $\binom{37}{16}=1.21\times 10^{10}$ null distribution with zero Gaussian approximation). Four findings stand out: (i)~min-max scaling the skip-AE's skewed tail ($1.71$ mean) compressed moderate anomalies to mean $0.147$, pulling the adaptive ensemble ($0.8006$) below the simple $Z$-score ($0.8125$); (ii)~the silent overwrite swung AUC by $-0.1697$ ($57/336$ reversed pairs; two-sided $p=0.0325$ unpaired, $0.0078$ at $r=0.50$, $0.0007$ at $r=0.85$); (iii)~\texttt{CosineLR} combined ($0.8065$, exact $p=0.0012$) and random-weight stride-asymmetric Fix-B~v2 ($0.8065$) coincided purely through identical discrete rank count $U=271/336$ (exact null point probability $P(U=271)=6.74\times 10^{-5}$); and (iv)~downstream HTML/JSON dashboards displayed stale hardcoded \texttt{0.964/0.927} literals and mislabeled Avenue's $0.9643$ as ``Highway Temporal AUC.'' Table~\ref{tab:deff} quantifies how treating $5{,}795$ correlated windows as i.i.d. shrinks the nominal $0.030$ CI width drastically relative to true cluster-adjusted uncertainty across $\mathrm{ICC}\in[0,0.90]$.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig6_Temporal_and_AE_Diagnostics.pdf}
+\caption{Temporal autoencoder convergence and separation ratios. (a)~Logged training losses for highway ($300$ epochs) and Avenue ($400$ epochs) under \texttt{OneCycleLR} versus the overwriting \texttt{CosineAnnealingLR} run. (b)~Anomaly-to-normal mean score ratios on Avenue (log scale), contrasting cache collision ($1.04\times$) and random-weight stride asymmetry ($1.10\times$) against \texttt{CosineAnnealingLR} ($3.37\times$), \texttt{OneCycleLR} ($7.58\times$), and skip-bypass memorization ($308.66\times$).}
+\label{fig:temp_ae}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig7_Avenue_Benchmark_Forest.pdf}
+\caption{Cross-domain CUHK Avenue audit. (a)~Forest plot of all $12$ audited ROC-AUCs with Hanley--McNeil 95\% CIs and Mann--Whitney counts $U/mn$. Shaded band shows published \emph{frame-level} masked benchmarks ($70.2\%$--$85.1\%$~\cite{hasan2016,liu2018,gong2019}), flagged as incompatible granularity relative to clip-level $N=37$. (b)~Extracted normal training versus anomalous test clips (pixel \texttt{.mat} masks unused).}
+\label{fig:avenue_forest}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Complete CUHK Avenue Audit ($N=37$ Clips, $336$ Pairs) With Exact Dynamic-Programming Mann--Whitney $p$-Values}
+\label{tab:avenue_all}
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}L{3.55cm}C{1.15cm}C{1.55cm}C{0.92cm}C{1.90cm}C{1.45cm}C{1.40cm}Y@{}}
+\toprule
+Pipeline Stage / Estimator & AUC-ROC & Exact $U/mn$ & $\mathrm{SE}_{\mathrm{HM}}$ & 95\% HM CI & Best F1 ($\tau$) & Exact $p$ (DP) & Primary Validity Caveat \\
+\midrule
+Phase 5 v1 Ensemble (collided) & $0.5000$ & $168/336$ & $0.0971$ & $[0.310, 0.690]$ & $0.7241$ ($0.00$) & $1.000$ & $76.2\%$ tr$\to$te dup.; base-rate F1. \\
+Phase 5 v2 IsoForest~\cite{liu2008} (24D) & $0.7262$ & $244/336$ & $0.0829$ & $[0.564, 0.889]$ & --- & $0.0193$ & Orphan $24\mathrm{D}$; $16$ tr clips. \\
+Phase 5 v2 LOF~\cite{breunig2000} ($k=5$, 24D) & $0.7589$ & $255/336$ & $0.0786$ & $[0.605, 0.913]$ & --- & $0.0069$ & Same $24\mathrm{D}$; CI width $0.31$. \\
+Phase 5 v2 Stat. Z-score (24D) & $0.8125$ & $273/336$ & $0.0702$ & $[0.675, 0.950]$ & --- & $8.95{\times}10^{-4}$ & Beats full v2 ensemble. \\
+Phase 5 v2 Skip-AE ($10{\to}48{\to}6$) & $1.0000$ & $336/336$ & $0.0000$ & $[1.000, 1.000]$ & --- & $1.55{\times}10^{-10}$ & \textbf{In-sample} normal; bypass. \\
+Phase 5 v2 Ensemble (Z+IF+LOF+AE) & $0.8006$ & $269/336$ & $0.0723$ & $[0.659, 0.942]$ & $0.7907$ ($0.10$) & $0.0016$ & AV-label wt.; tail squeeze. \\
+Phase 6 TempAE (\texttt{OneCycleLR}) & $0.9643$ & $324/336$ & $0.0305$ & $[0.905, 1.000]$ & $0.9268$ ($0.03$) & $4.22{\times}10^{-8}$ & \textbf{Overwritten}; acausal $8\mathrm{D}$. \\
+Phase 6 Combined (OC) & $0.8899$ & $299/336$ & $0.0541$ & $[0.784, 0.996]$ & $0.8649$ ($0.08$) & $1.67{\times}10^{-5}$ & $-0.0744$ vs. Temp alone. \\
+Phase 6 TempAE (\texttt{CosineLR}*) & $0.7946$ & $267/336$ & $0.0733$ & $[0.651, 0.938]$ & $0.8261$ ($0.03$) & $0.0019$ & Saved ckpt ($-57$ pairs). \\
+Phase 6/7 Combined (\texttt{CosineLR}*) & $0.8065$ & $271/336$ & $0.0713$ & $[0.667, 0.946]$ & $0.8000$ ($0.06$) & $0.0012$ & Label-wt.; fed to Phase 7. \\
+Fix-B v2 Video (rand, stride 2:1) & $0.8065$ & $271/336$ & $0.0713$ & $[0.667, 0.946]$ & $0.8444$ & $0.0012$ & \textbf{Rand. wts} + $2\times$ stride. \\
+Fix-B v2 Window ($5{,}795$ wins) & $0.6306$ & $4.46\mathrm{M}/7.08\mathrm{M}$ & $0.0076$ & $[0.616, 0.646]$ & --- & ---$\dagger$ & Rand. wts; Table~\ref{tab:deff} DEFF. \\
+\bottomrule
+\end{tabularx}
+\tabnote{*Authoritative saved checkpoint on disk after \texttt{CosineAnnealingLR} overwrote \texttt{OneCycleLR}. $\dagger$Naive i.i.d. window $p=2.7{\times}10^{-56}$ ignores within-clip correlation ($\bar{m}=156.6$ windows/clip; see Table~\ref{tab:deff}).}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{Kish Design-Effect ($\mathrm{DEFF}$) Sensitivity for Window-Level Avenue AUC ($n=5{,}795$ Windows, $N=37$ Clips, $\bar{m}=156.6$)}
+\label{tab:deff}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}C{1.15cm}C{1.20cm}C{1.35cm}C{1.30cm}C{1.45cm}@{\hspace{12pt}}C{1.15cm}C{1.20cm}C{1.35cm}C{1.30cm}Y@{}}
+\toprule
+$\mathrm{ICC}$ & $\mathrm{DEFF}$ & $N_{\mathrm{eff}}$ & Adj. SE & 95\% CI Width & $\mathrm{ICC}$ & $\mathrm{DEFF}$ & $N_{\mathrm{eff}}$ & Adj. SE & 95\% CI Width \\
+\midrule
+$0.00$ (naive) & $1.0\times$ & $5{,}795.0$ & $0.0076$ & $0.030$ & $0.25$ & $39.9\times$ & $145.2$ & $0.0480$ & $0.188$ \\
+$0.01$ & $2.6\times$ & $2{,}267.0$ & $0.0122$ & $0.048$ & $0.50$ & $78.8\times$ & $73.5$ & $0.0675$ & $0.264$ \\
+$0.05$ & $8.8\times$ & $659.9$ & $0.0225$ & $0.088$ & $0.75$ & $117.7\times$ & $49.2$ & $0.0825$ & $0.323$ \\
+$0.10$ & $16.6\times$ & $349.9$ & $0.0309$ & $0.121$ & $0.90$ & $141.1\times$ & $41.1$ & $0.0903$ & $0.354$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Highway Risk Stratification, Ordinal Errors, and Exact Power Floors}
+
+Table~\ref{tab:risk_audit} and Fig.~\ref{fig:risk_ablation} benchmark every highway classifier ($N=254$, 5-fold CV) against exact majority floors and linear/quadratic ordinal losses. Under unbalanced $82\mathrm{D}$ labels ($152/64/25/13$; floor $0.5984$), the meta-stack ($162/254=0.6378$, one-sided exact binomial $p=0.112$) did not reliably exceed constant \texttt{LOW}, predicting \texttt{HIGH} zero times with \texttt{CRIT} recall $0.00$. Under the $211\mathrm{D}$ balanced run ($p/n_{\mathrm{tr}}=1.0394$ overall, $1.227$ inside \texttt{MLPClassifier}; floor $0.5394$), Macro-F1 rose $+0.0651$, but $+0.0427$ ($65.6\%$) came from balanced stacking (with CatBoost duplicated as LightGBM) rather than weather embeddings ($+0.0224$, $34.4\%$). Accuracy fell $-4.73$\,pp ($0.5945\to 0.5472$, two-sided $p=0.850$ vs. floor), $\mathrm{MAE}_{\mathrm{ord}}$ ($0.7244$) exceeded constant \texttt{LOW} ($177/254=0.6969$), $\mathrm{MSE}_{\mathrm{ord}}$ ($1.3701$) exceeded constant \texttt{LOW} ($327/254=1.2874$), \texttt{CRIT} $\mathrm{FDR}=40/46=87.0\%$ ($\mathrm{FPR}=40/239=16.7\%$), and $|\Delta y|\ge 2$ errors jumped $2.84\times$ ($23\to 56$, exact Fisher $\mathrm{OR}=2.841, p=7.40\times 10^{-5}$). Pre-CV scaling, \texttt{va\_i} early stopping, and unnested \texttt{cross\_val\_predict} render even these estimates mildly optimistic~\cite{varma2006,cawley2010}.
+
+Table~\ref{tab:power_mde} pairs every audited comparison against its $80\%$-power MDE and required minimum sample size $N^*$ ($\alpha=0.05$, two-sided; Theorem~6). Both benchmarks sit deep inside the underpowered zone highlighted by Button \textit{et al.}~\cite{button2013}: resolving \texttt{OneCycleLR} versus \texttt{CosineLR} combined ($\Delta=0.0834$) requires $N^*=175$ clips at $r=0.5$ ($4.7\times$ Avenue), while detecting a realistic $+3.0$\,pp WSDOT gain over majority floor requires $N^*=2{,}159$ clips ($8.5\times$ WSDOT).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig8_Risk_Ablation_and_Confusion.pdf}
+\caption{Highway risk stratification ablation and ordinal confusion audit ($N=254$, 5-fold CV). (a)~Accuracy, Macro-F1, and $\kappa$ across $82\mathrm{D}$ and $211\mathrm{D}$ models under shifted v2 labels ($137/72/30/15$), plotting exact majority floors ($0.5394$ shifted; $0.5984$ original). Box decomposes $\Delta\mathrm{F1}=+0.0651$ into feature addition ($+0.0224$, $34.4\%$) versus balanced stacking ($+0.0427$, $65.6\%$). (b)~Reconstructed $82\mathrm{D}$ matrix (zero \texttt{HIGH} predictions; $|\Delta y|\ge 2=9.1\%$) versus exact $211\mathrm{D}$ balanced meta-stack ($\mathrm{FDR}=40/46=87.0\%$, $\mathrm{FPR}=16.7\%$, $|\Delta y|\ge 2=22.0\%$).}
+\label{fig:risk_ablation}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Highway Risk Stratification vs. Exact Majority Baselines and Ordinal Error Geometry ($N=254$, 5-Fold OOF)}
+\label{tab:risk_audit}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}YC{2.78cm}C{1.10cm}C{1.12cm}C{1.05cm}C{1.62cm}C{0.92cm}C{1.75cm}C{1.45cm}@{}}
+\toprule
+Model / Feature Space & Acc. [95\% Wilson CI] & vs. Maj. & $p$ (binom.) & Macro-F1 & $\kappa$ / $\kappa_q$ & MCC & $\mathrm{MAE}_{\mathrm{ord}}$ / $\mathrm{MSE}_{\mathrm{ord}}$ & $|\Delta y|\ge 2$ \\
+\midrule
+Majority Floor ($82\mathrm{D}$: $152/254$) & $0.5984$ $[0.537, 0.657]$ & $0.00$\,pp & --- & $0.187$ & $0.000 / 0.000$ & $0.000$ & $0.602 / 1.106$ & $15.0\%$ (38) \\
+LightGBM ($82\mathrm{D}$, unbal.) & $0.6063$ $[0.545, 0.664]$ & $+0.79$\,pp & $0.426$* & --- & --- & --- & --- & --- \\
+CatBoost ($82\mathrm{D}$, unbal.) & $0.6142$ $[0.553, 0.672]$ & $+1.57$\,pp & $0.328$* & --- & --- & --- & --- & --- \\
+MLP ($82\mathrm{D}$, unbal.) & $0.5748$ $[0.513, 0.634]$ & $-2.36$\,pp & $0.798$* & --- & --- & --- & --- & --- \\
+Meta-Stack ($82\mathrm{D}$, recon. CM) & $0.6378$ $[0.577, 0.694]$ & $+3.94$\,pp & $0.112$* & $0.305$ & $0.249 / 0.365$ & $0.290$ & $0.465 / 0.693$ & $9.1\%$ (23) \\
+\midrule
+Majority Floor ($211\mathrm{D}$: $137/254$) & $0.5394$ $[0.478, 0.600]$ & $0.00$\,pp & --- & $0.175$ & $0.000 / 0.000$ & $0.000$ & $0.697 / 1.287$ & $17.7\%$ (45) \\
+LightGBM ($82\mathrm{D}$, v2 labels) & $0.5669$ $[0.505, 0.626]$ & $+2.76$\,pp & $0.413$\dag & $0.3504$ & $0.2499 /$ --- & --- & --- & --- \\
+LightGBM ($211\mathrm{D}$, v2 labels) & $0.5945$ $[0.533, 0.653]$ & $+5.51$\,pp & $0.078$\dag & $0.3728$ & $0.2979 /$ --- & --- & --- & --- \\
+MLP ($211\mathrm{D}$, v2 labels) & $0.5669$ $[0.505, 0.626]$ & $+2.76$\,pp & $0.413$\dag & $0.3226$ & $0.2111 /$ --- & --- & --- & --- \\
+Meta-Stack ($211\mathrm{D}$, $2\times$LGB+MLP) & $0.5472$ $[0.486, 0.607]$ & $+0.79$\,pp & $0.850$\dag & $0.4155$ & $0.3160 / 0.406$ & $0.325$ & $0.724 / 1.370$ & $22.0\%$ (56) \\
+\bottomrule
+\end{tabularx}
+\tabnote{*One-sided exact binomial vs. $p_0=152/254$. \dag Two-sided vs. $137/254$. Note: exact constant-\texttt{LOW} ordinal errors under v2 labels ($137/72/30/15$) are $\mathrm{MAE}_{\mathrm{ord}}=177/254=0.6969$ and $\mathrm{MSE}_{\mathrm{ord}}=327/254=1.2874$. 82D: LGB(31 leaves, lr=0.05), CB(500, d=6), MLP[128,64,32]+BN, unbal. LogReg. 211D: LGB(600, lr=0.04, d=7, bal.), CB=LGB dup., sk-MLP(128,64,32), bal. LogReg.}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{Statistical Power, $80\%$-Power Minimum Detectable Effects, and Exact Required Sample Sizes $N^*$ ($\alpha=0.05$)}
+\label{tab:power_mde}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}L{3.00cm}C{1.60cm}C{1.50cm}C{1.68cm}@{\hspace{11pt}}L{3.10cm}C{1.55cm}C{1.45cm}Y@{}}
+\toprule
+Comparison / Benchmark & Sample $N$ & SE / Half-W. & 80\% MDE & Target Lift (for Planning) & Assumed $r$ & Actual $N$ & Req. $N^*$ \\
+\midrule
+Avenue AUC vs. $0.50$ chance & $37$ ($16/21$) & $0.0971$ & $\ge 0.772$ & Avenue TempAE $\Delta=0.1697$ & $r=0.5$ / $0.8$ & $37$ & $41$ / $29$ \\
+Avenue paired $\Delta\mathrm{AUC}$ ($r=0.0$) & $37$ ($336$ pr) & $0.1024$ & $\Delta=0.287$ & Avenue Comb. $\Delta=0.0834$ & $r=0.5$ / $0.8$ & $37$ & $\mathbf{175}$ / $\mathbf{78}$ \\
+Avenue paired $\Delta\mathrm{AUC}$ ($r=0.5$) & $37$ ($336$ pr) & $0.0724$ & $\Delta=0.203$ & Avenue $\Delta=0.050$ (typical) & $r=0.5$ / $0.8$ & $37$ & $523$ / $216$ \\
+Avenue paired $\Delta\mathrm{AUC}$ ($r=0.8$) & $37$ ($336$ pr) & $0.0458$ & $\Delta=0.128$ & WSDOT Acc. $+5.51$\,pp vs. floor & --- & $254$ & $\mathbf{637}$ \\
+WSDOT Acc. vs. $0.5394$ floor & $254$ & $0.0313$ & $8.76$\,pp & WSDOT Acc. $+3.00$\,pp vs. floor & --- & $254$ & $\mathbf{2{,}159}$ \\
+WSDOT \texttt{CRIT} recall ($6/15$) & $15$ & $\pm 22.2$\,pp CI & $[0.198,0.643]$ & WSDOT Acc. $+2.00$\,pp vs. floor & --- & $254$ & $4{,}864$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Explainability Density, \texorpdfstring{$R^2_{\mathrm{CV}}$}{R2\_CV} vs. \texorpdfstring{$R^2_{\mathrm{tr}}$}{R2\_tr}, and MI Divergence}
+
+Fig.~\ref{fig:shap_mi} and Table~\ref{tab:shap_audit} separate raw total TreeSHAP~\cite{lundberg2020} attribution from per-dimension signal density. In the cross-validated $82\mathrm{D}$ regression audit ($R^2_{\mathrm{CV}}=0.4607$), \texttt{Flow} ($20\mathrm{D}$) achieved the highest density ($1.565\%/\mathrm{dim}$; $31.3\%$ total) and climbed monotonically from \texttt{LOW} ($28.7\%$) to \texttt{CRIT} ($38.6\%$, $+9.9$\,pp). Conversely, the headline $211\mathrm{D}$ ``Weather $=48.2\%$'' share was extracted \emph{in-sample} from fold-0 \texttt{LGBMClassifier} across all $254$ rows (alongside an in-sample \texttt{LGBMRegressor} fit $R^2_{\mathrm{tr}}=0.9958$), yielding $0.374\%/\mathrm{dim}$---strictly below uniform expectation ($0.474\%/\mathrm{dim}$) and less than half of \texttt{Flow} ($0.885\%/\mathrm{dim}$).
+
+Table~\ref{tab:mi_shap_15} exposes a complete rank inversion matching our GBDT noise simulation in Fig.~\ref{fig:power_surface}(b): weather occupies only $15/50$ top-MI slots ($30.57$ expected; exact hypergeometric $p=3.30\times 10^{-7}$), and zero weather coordinates overlap between MI top-15 (low-index \texttt{emb\_20}, \texttt{emb\_22}) and in-sample TreeSHAP top-15 (high-index tail axes \texttt{emb\_52, 107, 117, 119, 121})---classic signature of trees splitting on low-variance residual PCA noise.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig9_SHAP_Density_and_MI_Audit.pdf}
+\caption{Explainability and mutual-information audit. (a)~Mean $|\mathrm{SHAP}|$ share per dimension ($\%/\mathrm{dim}$) comparing $82\mathrm{D}$ CV ($R^2_{\mathrm{CV}}=0.461$) against $211\mathrm{D}$ in-sample ($R^2_{\mathrm{tr}}=0.996$): weather's $48.2\%$ total sits below the $0.474\%/\mathrm{dim}$ uniform line. (b)~$82\mathrm{D}$ CV factor drift from \texttt{LOW} to \texttt{CRIT} (\texttt{Flow} $+9.9$\,pp, \texttt{Trajectory} $-6.8$\,pp), annotated with exact top-50 MI deficit ($15/50$ vs. $30.6$ expected, $p=3.30\times 10^{-7}$).}
+\label{fig:shap_mi}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Modality Attribution Density ($\%/\mathrm{dim}$) and Mutual-Information Enrichment ($211\mathrm{D}$, $N=254$)}
+\label{tab:shap_audit}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}L{2.35cm}C{0.85cm}C{2.10cm}C{2.10cm}C{1.30cm}C{1.35cm}Y@{}}
+\toprule
+Modality Block & Dims & $82\mathrm{D}$ Total ($\%/\mathrm{d}$) & $211\mathrm{D}$ Total ($\%/\mathrm{d}$) & Enrich. ($211\mathrm{D}$) & MI Top-50 & Top Individual Axes (MI vs. SHAP $211\mathrm{D}$) \\
+\midrule
+Flow (Motion) & $20$ & $31.3\%$ ($1.565$) & $17.7\%$ ($0.885$) & $1.87\times$ & Dominant & MI \#1 \texttt{flow\_jerk} ($0.2043$); SHAP \#1 ($0.1425$), \#4 \texttt{std\_mag}. \\
+Temporal Latent & $32$ & $48.8\%$ ($1.525$) & $25.5\%$ ($0.797$) & $1.68\times$ & Strong & MI \#2 \texttt{temp\_30} ($0.1751$); SHAP \#2 ($0.1337$), \#7 \texttt{temp\_19}. \\
+Trajectory & $25$ & $17.9\%$ ($0.716$) & $8.1\%$ ($0.324$) & $0.68\times$ & Moderate & MI \#6 \texttt{longest\_track} ($0.1041$); SHAP \#16 \texttt{sharp\_turn\_ratio}. \\
+Detection Meta & $5$ & $1.9\%$ ($0.380$) & $0.5\%$ ($0.100$) & $0.21\times$ & Minimal & Absent from top-15 MI and top-20 SHAP. \\
+Weather PCA+$s_{\mathrm{adv}}$ & $129$ & --- & $48.2\%$ ($\mathbf{0.374}$) & $\mathbf{0.79\times}$ & $\mathbf{15/50}$* & \textbf{MI:} \texttt{emb\_20} (\#10), \texttt{22} (\#13); \textbf{SHAP:} \texttt{emb\_117} (\#3), \texttt{52} (\#6), \texttt{121} (\#9). \\
+\bottomrule
+\end{tabularx}
+\tabnote{*Exact hypergeometric test for $X\le 15$ given $M=211, K=129, N=50$: expected $=30.57$, $p=3.30\times 10^{-7}$ (Fisher $\mathrm{OR}=0.177$).}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{Side-by-Side Top-15 Feature Rankings: Univariate Mutual Information vs. In-Sample TreeSHAP ($211\mathrm{D}$, $N=254$)}
+\label{tab:mi_shap_15}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}C{0.65cm}YL{1.90cm}C{1.15cm}C{0.65cm}YL{1.95cm}C{1.30cm}@{}}
+\toprule
+Rank & Top-15 Mutual Information Feature & Modality & MI Score & Rank & Top-15 In-Sample $|\mathrm{SHAP}|$ Feature & Modality & Mean $|\mathrm{SHAP}|$ \\
+\midrule
+1 & \texttt{flow\_jerk} & Flow & $0.2043$ & 1 & \texttt{flow\_jerk} & Flow & $0.14246$ \\
+2 & \texttt{temporal\_30} & Temporal & $0.1751$ & 2 & \texttt{temporal\_30} & Temporal & $0.13367$ \\
+3 & \texttt{flow\_instability\_mean} & Flow & $0.1678$ & 3 & \textbf{\texttt{weather\_emb\_117}} & Weather (tail) & $0.13353$ \\
+4 & \texttt{temporal\_31} & Temporal & $0.1442$ & 4 & \texttt{std\_flow\_mag} & Flow & $0.11683$ \\
+5 & \texttt{temporal\_8} & Temporal & $0.1193$ & 5 & \texttt{dominant\_direction} & Flow & $0.06665$ \\
+6 & \texttt{longest\_track} & Trajectory & $0.1041$ & 6 & \textbf{\texttt{weather\_emb\_52}} & Weather (tail) & $0.06570$ \\
+7 & \texttt{temporal\_23} & Temporal & $0.0973$ & 7 & \texttt{temporal\_19} & Temporal & $0.06035$ \\
+8 & \texttt{std\_flow\_mag} & Flow & $0.0971$ & 8 & \texttt{temporal\_20} & Temporal & $0.05702$ \\
+9 & \texttt{p95\_flow\_mag} & Flow & $0.0948$ & 9 & \textbf{\texttt{weather\_emb\_121}} & Weather (tail) & $0.05647$ \\
+10 & \textbf{\texttt{weather\_emb\_20}} & Weather (low) & $0.0883$ & 10 & \texttt{temporal\_8} & Temporal & $0.05313$ \\
+11 & \texttt{avg\_curvature} & Trajectory & $0.0870$ & 11 & \texttt{temporal\_31} & Temporal & $0.05136$ \\
+12 & \texttt{instability\_ratio} & Flow & $0.0851$ & 12 & \texttt{temporal\_6} & Temporal & $0.04557$ \\
+13 & \textbf{\texttt{weather\_emb\_22}} & Weather (low) & $0.0835$ & 13 & \texttt{temporal\_5} & Temporal & $0.04513$ \\
+14 & \texttt{speed\_p25} & Trajectory & $0.0805$ & 14 & \textbf{\texttt{weather\_emb\_119}} & Weather (tail) & $0.04279$ \\
+15 & \texttt{track\_len\_std} & Trajectory & $0.0791$ & 15 & \textbf{\texttt{weather\_emb\_107}} & Weather (tail) & $0.04162$ \\
+\bottomrule
+\end{tabularx}
+\tabnote{Zero overlap among weather axes between MI top-15 (\texttt{emb\_20, emb\_22}) and in-sample SHAP top-15 (\texttt{emb\_52, 107, 117, 119, 121}). Regression $R^2_{\mathrm{tr}}=0.9958$ used 300 trees (lr=0.05, d=6) evaluated in-sample.}
+\end{table*}
+
+\subsection{Live-Demo Key Desynchronization and Intra-Clip Splice Tear}
+
+Fig.~\ref{fig:splice_mismatch}(a) confirms the camera splice tear at $t=0$ inside \texttt{cctv052x2004080617x00076.avi} (\texttt{I-5 SR 516} over \texttt{S 188th St}), resolved by $t=9$. Fig.~\ref{fig:splice_mismatch}(b) maps every downstream \texttt{TemporalTransformerAE} attribute mismatch against the authoritative checkpoint. Suppressing mismatches via \texttt{strict=False} ($\mathcal{D}_{\mathrm{loose}}$) left all four live-demo executions running untrained random weights (Table~\ref{tab:demo_audit}), predicting \texttt{CRITICAL} on every clip while printing ``YES'' solely because $R_a>R_n$ held (gaps $0.1136$ in v1 and $0.1112$ in v2). Separately, floor division (\texttt{100*n//254}) caused dashboard summary shares to sum to $53+28+11+5=97\%$.
+
+\begin{table*}[!t]
+\centering
+\caption{Live-Demonstration Runtime Audit (All Four Runs Executed Untrained Random Transformer Weights)}
+\label{tab:demo_audit}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}C{0.70cm}L{3.45cm}L{1.55cm}C{1.45cm}C{0.85cm}C{0.90cm}C{1.05cm}C{1.25cm}C{2.05cm}Y@{}}
+\toprule
+Demo & WSDOT Clip (\texttt{cctv052x...}) & Role (Pre) & Frames / Time & Veh/f & Tracks & WX Pred. & Temp. MSE & Final Score / Tier & Conf. / Check \\
+\midrule
+v1 & \texttt{2004080617x00076.avi} & Anom. ($0.587$) & $43 / 5.6$\,s & $16.2$ & $43$ & --- & $2.4978$ & $0.5853$ / CRIT & $1.00$ / ``YES'' \\
+v1 & \texttt{2004080616x00062.avi} & Norm. (---) & $53 / 2.5$\,s & $12.0$ & $28$ & --- & $1.1610$ & $0.4717$ / CRIT & $0.84$ / ``YES'' \\
+v2 & \texttt{2004080617x00076.avi} & Anom. ($0.587$) & $47 / 5.2$\,s & $16.2$ & $44$ & snow & $2.7368$* & $0.9085$ / CRIT & $1.00$ / ``YES'' \\
+v2 & \texttt{2004080615x00031.avi} & Norm. ($0.055$) & $53 / 4.9$\,s & $13.9$ & $46$ & rain & --- & $0.7973$ / CRIT & $1.00$ / ``YES'' \\
+\bottomrule
+\end{tabularx}
+\tabnote{*Logged as \texttt{tscore=2.7368} under random weights. ``YES'' checked only the weak inequality $R_a > R_n$ (gaps $0.1136$ in v1 and $0.1112$ in v2).}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/Fig11_Splice_and_Key_Mismatch.pdf}
+\caption{Live-demo visual and runtime forensics. (a)~Decoded frame sequence from \texttt{cctv052x2004080617x00076.avi} exposing the $t=0$ camera splice tear (\texttt{I-5 SR 516} over \texttt{S 188th St}). (b)~Exact \texttt{state\_dict} key-desynchronization matrix explaining why every downstream demo and Fix-B~v2 evaluation executed untrained random weights.}
+\label{fig:splice_mismatch}
+\end{figure*}
+
+\subsection{MC Dropout Calibration, Threshold Transfer, and Capacity Ratios}
+
+Fig.~\ref{fig:calibration_cap}(a) plots predictive entropy from the executed $82\mathrm{D}$ \texttt{RiskMLP} loop ($5$ fold MLPs $\times\,10$ stochastic passes $=50$ total passes, although the saved JSON hardcoded \texttt{'mc\_dropout\_passes': 30}; \textbf{B18}) against maximum four-class entropy $\ln 4 = 1.3863$\,nats. Mean entropy reached $1.0616\pm 0.2284$\,nats ($76.6\%$), peaking at \texttt{MEDIUM} ($1.1938$) and remaining above $1.02$ even for \texttt{CRITICAL} ($1.0216$). Calling \texttt{mlp.train()} during inference left \texttt{BatchNorm1d} in training mode, injecting batch noise while averaging $4/5$ in-sample fold models per clip~\cite{gal2016}. Transferred zero-shot to CUHK Avenue ($\mathrm{MED}=0.117, \mathrm{HIGH}=0.167, \mathrm{CRIT}=0.192$), tier counts were Normal $[12,3,1,0]$ versus Anomaly $[6,6,2,7]$; at binary threshold $\ge\mathrm{MED}$, sensitivity $=0.714$ ($[0.500,0.862]$), specificity $=0.750$ ($[0.505,0.898]$), $F_1=0.7500$, MCC $=0.4602$~\cite{chicco2020}, and exact Fisher $\mathrm{OR}=7.50$ ($p=0.0081$). Fig.~\ref{fig:calibration_cap}(b) places every model on one log-scale capacity axis from $82\mathrm{D}$ ($0.40\times$) across $p/n_{\mathrm{tr}}=1.0$ to $211\mathrm{D}$ ($1.04\times$) and $64\times$--$4{,}044\times$ for deep networks.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.87\textwidth]{figures/Fig12_Calibration_and_Capacity_Audit.pdf}
+\caption{Calibration uncertainty, threshold transfer, and model capacity audit. (a)~Mean MC dropout entropy ($5\times 10=50$ executed passes; logged $30$) across $82\mathrm{D}$ risk tiers relative to $\ln 4 = 1.3863$\,nats (note \texttt{BatchNorm1d} left in \texttt{.train()} mode) plus Avenue $2\times 4$ transfer counts (Fisher $\mathrm{OR}=7.5, p=0.0081$). (b)~Log-scale capacity ratio ($p/n_{\mathrm{tr}}$ or trainable parameters per sample/window) marking the $p/n_{\mathrm{tr}}=1.0$ interpolation boundary.}
+\label{fig:calibration_cap}
+\end{figure*}
+
+\section{Synthesis, Defect Taxonomy, Broader Implications, and Threats to Validity}
+
+\subsection{Separating Artifactual Gains from Surviving Physical Signal}
+
+Viewed solely through headline summary tables, successive notebook versions appeared to improve monotonically: weather accuracy rose ($0.8447\to 0.8828$), Avenue AUC reached $0.9643$ and $1.0000$, risk Macro-F1 climbed ($0.3049\to 0.4155$), and weather SHAP share hit $48.2\%$. Forensic tracing proves that every apparent milestone depended materially on a shortcut, skip bypass, silent overwrite, double-weighting artifact, estimator swap, or in-sample fit. Yet genuine signal does survive beneath the defects. Dense Eulerian optical-flow descriptors---\texttt{flow\_jerk} (rank~1 in both MI and TreeSHAP across $82\mathrm{D}$ CV and $211\mathrm{D}$), \texttt{flow\_instability\_mean}, \texttt{std\_flow\_mag}, and \texttt{p95\_flow\_mag}---exhibit the highest attribution density and rise monotonically with severity. Prior to being overwritten, \texttt{OneCycleLR} \texttt{TempTransAE} achieved strong Avenue clip separation ($0.9643$, $U=324/336$, exact DP $p=4.22\times 10^{-8}$), and conservative quantile transfer retained significant odds separation ($\mathrm{OR}=7.50, p=0.0081$).
+
+\subsection{Complete Audited Defect Taxonomy (\textbf{B1}--\textbf{B18})}
+
+Table~\ref{tab:bug_taxonomy} consolidates all $18$ verified defects (\textbf{B1}--\textbf{B18}), pairing violated invariant ($\mathcal{I}_k$), mechanism, empirical distortion, severity, and mandatory engineering fix.
+
+\begin{table*}[!t]
+\centering
+\caption{Complete Forensic Defect-to-Impact Taxonomy Across All Audited Pipeline Layers (\textbf{B1}--\textbf{B18})}
+\label{tab:bug_taxonomy}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\renewcommand{\arraystretch}{0.99}
+\begin{tabularx}{\textwidth}{@{}C{0.46cm}C{0.46cm}L{1.15cm}L{4.55cm}L{4.10cm}C{0.85cm}Y@{}}
+\toprule
+ID & Inv. & Layer & Verified Mechanism & Empirical Impact & Sev. & Mandatory Fix \\
+\midrule
+B1 & $\mathcal{I}_1$ & Security & API credential file printed inline in setup output & Live account exposure (redacted) & Crit. & Rotate key; secret manager / env vars. \\
+B2 & $\mathcal{I}_1$ & Data I/O & HTTP~403 on Ped2 \& RainSnow ignored & $0$ files; misleading ``ready'' banners & High & Assert HTTP~200, $N>0$, SHA-256. \\
+B3 & $\mathcal{I}_2$ & Data Cur. & Naive DAWN substring match (\texttt{storm=691}) & Inflated $1{,}027{\to}1{,}682$ ($+63.8\%$ dup.) & High & Exact regex prefix map; hash gate. \\
+B4 & $\mathcal{I}_1$ & Weather & BDD100K keyword filter on UUID hashes & $1{,}681/1{,}681$ passed ($\mathrm{OR}=2{,}475$) & Crit. & Parse \texttt{meta.json}; matched-domain. \\
+B5 & $\mathcal{I}_3$ & Proto. & Positive Laplacian var. + unsorted/sorted mismatch & Inverted risk; \texttt{<U1} char truncation & Med. & Negate sharpness; bind paths to rows. \\
+B6 & $\mathcal{I}_3$ & Tracking & Async $p_i[k]{-}p_j[k]$; raw \texttt{fps}; no $\Delta t$; no Kalman & $100\%$ phantom col.; $2\times$ speed & High & Store \texttt{frame\_idx}; $f_{\mathrm{fps}}/s$; ByteTrack. \\
+B7 & $\mathcal{I}_3$ & Flow & Arithmetic angle mean; $\mathrm{clip}(1{-}\sigma/\mu,0,1)$ & $170.4^\circ$ seam bias; \texttt{unif.}$\equiv 0$ & Med. & $\mathrm{atan2}(\sum\sin,\sum\cos)$; drop const. \\
+B8 & $\mathcal{I}_2$ & Cache & Flat \texttt{avenue\_flow/\{id\}.npy} across tr/te & $76.2\%$ dup. ($\mathrm{AUC}_{\max}=0.6190$) & Crit. & Namespace \texttt{\{split\}/\{vid\}.npy}. \\
+B9 & $\mathcal{I}_4$ & AE Arch. & \texttt{Linear($h_1,h_1$)} skip bypass; overcomplete v1 & $38.1\%$ wts ($55.1\%$ path); AUC $1.000$ & Crit. & Delete \texttt{skip\_proj}; $d_{\mathrm{lat}}<d$. \\
+B10 & $\mathcal{I}_5$ & Lineage & \texttt{CosineLR} overwrote \texttt{OneCycleLR} artifacts & Avenue AUC $0.9643{\to}0.7946$ ($-57$ pr) & Crit. & Immutable run-ID dirs + manifest. \\
+B11 & $\mathcal{I}_6$ & Eval/Leak & AV test AUC leaked to AV/HW wts; no \texttt{.mat}; win i.i.d. & Double leak; $\mathrm{DEFF}=39.9$ at ICC $0.25$ & Crit. & Val-only wts; \texttt{.mat} masks; cluster CI. \\
+B12 & $\mathcal{I}_6$ & CV/Stack & Pre-CV scalers/PCA; \texttt{va\_i} ES; CB=LGB; $p/n=1.23$ & Conf. $+0.065$ F1; $\mathrm{FDR}=87.0\%$ & Crit. & Fold-local fit; nested CV; strict CB. \\
+B13 & $\mathcal{I}_6$ & XAI/Cal. & In-sample SHAP ($R^2_{\mathrm{tr}}=0.996$); BN-train MC & Tail $\mathrm{PC}_{117}$; $57\%$ noise sim. & High & Out-of-fold SHAP; \texttt{.eval()} MC. \\
+B14 & $\mathcal{I}_5$ & Runtime & Renamed keys + \texttt{strict=False}; \texttt{pos\_embed[256,64]} & Random wts in Fix-B~v2 \& demos & Crit. & Shared import + \texttt{strict=True}. \\
+B15 & $\mathcal{I}_5$ & Reporting & Stale JSON fallbacks; stride $2{:}1$; \texttt{avg.max()}; \texttt{210D} & Stale $0.964$ as HW; $0.8065$ coinc. & High & Delete fallbacks; equal stride. \\
+B16 & $\mathcal{I}_6$ & Weather & Sampler + CE double-inverse class weights ($n_k^{-2}$) & $2.60\times$ grad skew; EMA no BN & High & Pick one weighting; copy BN buffers. \\
+B17 & $\mathcal{I}_5$ & Weather & Empty-group fallback \texttt{p50\_c=0.20, p50\_m=0.25} & Constant $\times 1.044$ scale on $254$ clips & Med. & Raise on empty stratum; log counts. \\
+B18 & $\mathcal{I}_6$ & Logging & MC loop ran $5{\times}10=50$ passes; JSON logged $30$ & Misreported uncertainty protocol & Med. & Assert logged config $==$ executed. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Broader Implications for Safety-Critical ITS Research}
+
+Three implications extend far beyond this case study. First, \emph{leaderboard chasing on small clip-level archives is statistically fragile}: with $N=37$ Avenue clips, random-weight stride-asymmetric scoring ($0.8065$) lands within $0.006$ of a legitimate \texttt{CosineAnnealingLR} model ($0.8006$), and window-level expansion inflates apparent precision by up to $12\times$ ($\mathrm{DEFF}=141.1$ at $\mathrm{ICC}=0.90$; Table~\ref{tab:deff}). Second, \emph{uncalibrated class balancing can degrade safety}: deploying a highway alert system at $\mathrm{FDR}_3=87.0\%$ produces nearly seven false alarms per true critical alert, inviting operator alarm fatigue---whereas Bayes-$L_2$ or CORAL ordinal calibration cuts false alarms to $\mathrm{FDR}_3=31.5\%$ ($0.3\%$ FPR) under identical priors. Third, \emph{notebook prose cannot substitute for CI-enforced code provenance}: five of our eighteen defects (\textbf{B14}, \textbf{B16}--\textbf{B18}, plus the \texttt{MLPClassifier} shrinkage in \textbf{B12}) directly contradicted the notebook's own printed summaries and comments.
+
+\subsection{Threats to Validity}
+
+\textbf{Internal Validity.} Because the exported notebook omits \texttt{execution\_count} fields ($0/103$), exact historical cell-replay order and the provenance of the orphan $24\mathrm{D}$ Avenue arrays cannot be reconstructed beyond saved stdout and artifact hashes. All claims are restricted strictly to verbatim verifiable code, telemetry, and imagery.
+
+\textbf{External Validity.} Highway metrics derive from one stationary WSDOT camera overlooking southbound I-5 across two summer days (August~5--6, 2004) at $320\times 240$ and $10$\,Hz. Multi-camera, multi-season, nighttime, and winter recordings with verified incident logs are essential before generalizing risk calibration or weather transfer.
+
+\textbf{Construct Validity.} WSDOT I-5 contains manual congestion tiers~\cite{chan2008}, not crashes or stalls. Quantile pseudo-tiers derived from the same motion encoders introduce partial circularity and conflate peak-hour queuing with hazardous anomalies. Likewise, clip-level Avenue AUC measures recording differences rather than temporal localization error.
+
+\textbf{Statistical Conclusion Validity.} Small test sets ($N=37$ Avenue; $15$ WSDOT \texttt{CRIT} clips) produce wide CIs and high MDEs (Table~\ref{tab:power_mde}), and overlapping temporal windows violate i.i.d. assumptions (Table~\ref{tab:deff}). Future studies require cluster-bootstrapped video-level CIs, exact permutation tests, and paired DeLong comparisons~\cite{delong1988}.
+
+\textbf{Simulation Scope.} Controlled experiments in Section~V assume Gaussian isotropic designs (Theorems~1, 3), von Mises angles and constant-velocity lanes (Theorem~2), and calibrated univariate latent posteriors (Theorem~4); real video manifolds exhibit heavy tails and spatial correlation, so simulated curves establish \emph{directional bounds and mechanisms} rather than exact empirical point predictions.
+
+\section{Six-Gate Verification Protocol, Ablation Design, and Multi-Site Roadmap}
+
+Translating Definitions~1--2 and Theorems~1--6 into practice requires deterministic, fail-fast software gates rather than manual post-hoc checklists. Algorithm~\ref{alg:remed} specifies the hardened end-to-end training and evaluation pipeline, and Table~\ref{tab:ci_gates} formalizes six executable CI assertions that halt execution immediately upon violating $\mathcal{I}_1$--$\mathcal{I}_6$.
+
+\begin{table*}[!t]
+\centering
+\begin{minipage}[t]{0.495\textwidth}
+\vspace{0pt}
+\refstepcounter{ieeealg}\label{alg:remed}%
+\scriptsize\setlength{\parindent}{0pt}%
+\noindent\rule{\linewidth}{1.0pt}\par\vspace{2pt}%
+\noindent\textbf{Algorithm~\theieeealg:} Hardened Zero-Leakage Training, CORAL Ordinal Risk, and Evaluation Protocol\par\vspace{1.5pt}%
+\noindent\rule{\linewidth}{0.5pt}\par\vspace{2.5pt}%
+\raggedright\linespread{1.02}\selectfont
+\textbf{Input:} Namespaced corpora $\mathcal{D}_{\mathrm{HW}}$ (timestamped), $\mathcal{D}_{\mathrm{AV}}$ (\texttt{.mat} masks), $\mathcal{D}_{\mathrm{BDD}}$ (\texttt{meta.json}), $\mathcal{D}_{\mathrm{DAWN}}$ (prefix-clean).\newline
+\textbf{Output:} Verified metrics with cluster-bootstrapped 95\% CIs and SHA-256 run manifest.\vspace{3pt}\newline
+1: \textbf{Gate 1 (Data):} Assert HTTP~200, unique SHA-256 hashes, disjoint split namespaces, and mask $t=0$ camera-splice frames on WSDOT clips.\newline
+2: \textbf{Gate 2 (Kinematics):} Replace \texttt{CentroidTracker} with ByteTrack/Kalman~\cite{zhang2022bytetrack} storing \texttt{frame\_idx}; divide speeds by $s$, accelerations by $\Delta t$, compute circular mean via $\mathrm{atan2}(\sum\sin\theta,\sum\cos\theta)$; drop constant columns.\newline
+3: \textbf{Gate 3 (Bottleneck):} Remove \texttt{skip\_proj}; enforce causal windowing $[t-2w,t]$; train Avenue AE strictly on normal clips at identical stride $s_{\mathrm{tr}}=s_{\mathrm{te}}=1$.\newline
+4: \textbf{Gate 4 (Splits \& Capacity):} Split WSDOT chronologically (Aug~5 train $\to$ Aug~6 test, or GroupKFold). Fit scalers, PCA($k$), and early stopping inside inner training folds with $p/n_{\mathrm{tr}}\le 0.25$ (or Ridge $\lambda>0$).\newline
+5: \textbf{Gate 5 (Ordinal Head):} Replace double-weighted/balanced softmax with CORAL~\cite{cao2020} (or CORN~\cite{shi2023corn}), training $K-1=3$ binary heads $P(y>k\mid\mathbf{x})=\sigma(\mathbf{w}^\top\mathbf{h}+b_k)$.\newline
+6: \textbf{Gate 6 (Serialization \& Eval):} Load shared class with \texttt{strict=True}; assert \texttt{missing==[]} and \texttt{unexpected==[]}. Score Avenue using \texttt{.mat} masks and paired DeLong tests~\cite{delong1988}.\newline
+7: Report out-of-fold TreeSHAP, temperature-scaled ECE~\cite{guo2017}, and MC Dropout with BatchNorm in \texttt{.eval()}. Ban hardcoded fallback literals.
+\par\vspace{2pt}\noindent\rule{\linewidth}{1.0pt}%
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+\centering
+\caption{Pre-Submission ITS Model Info Sheet (Adapted From~\cite{kapoor2023,kapoor2024reforms,pineau2021})}
+\label{tab:checklist}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\linewidth}{@{}C{0.48cm}L{1.62cm}Y@{}}
+\toprule
+\# & Audit Area & Mandatory Verification Evidence \\
+\midrule
+1 & Provenance & HTTP~200 log, unique SHA-256 manifest, unused-annotation list, redacted credentials, \texttt{requirements.lock}. \\
+2 & Namespaces & Disjoint \texttt{splits/\{tr,val,te\}/\{id\}} paths; hash-set disjointness assertion; zero skip-if-exists overwrites. \\
+3 & Kinematics & Effective rate $f_{\mathrm{fps}}/s$, $\Delta t$, timestamp-matched pairs, circular $\mathrm{atan2}$, splice-frame screening. \\
+4 & Architecture & Zero skip bypass across $d_{\mathrm{lat}}$; shared module import; \texttt{strict=True} load; immutable run-ID dirs. \\
+5 & Evaluation & Official pixel/frame masks (or unit caveat); equal train/test stride; zero hardcoded metric literals. \\
+6 & Statistics & Majority floor, Wilson/Clopper--Pearson/DP-MWU/DeLong CIs, $N^*$ power, $p/n_{\mathrm{tr}}$, FDR vs. FPR, $L_1$/$L_2$/$\kappa_q$. \\
+7 & XAI / Calib. & Out-of-fold SHAP ($R^2_{\mathrm{CV}}$ vs. $R^2_{\mathrm{tr}}$), per-dim density, BN locked \texttt{.eval()}, matched config vs. loop count. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{Executable Continuous-Integration (CI) Gate Specifications Mapping Formal Invariants $\mathcal{I}_1$--$\mathcal{I}_6$}
+\label{tab:ci_gates}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabularx}{\textwidth}{@{}C{1.05cm}C{0.58cm}L{5.65cm}Y@{}}
+\toprule
+CI Gate & Inv. & Executable Assertion / Unit Test & Failure Mode Prevented \\
+\midrule
+G1 Data & $\mathcal{I}_1$ & \texttt{assert r.status\_code==200 and len(uniq\_sha256)>=N\_min}; scan outputs for secret tokens & HTTP~403 silent skips, credential leaks, empty strata (\textbf{B1}, \textbf{B2}, \textbf{B4}, \textbf{B17}). \\
+G2 Split & $\mathcal{I}_2$ & \texttt{assert set(hash\_tr).isdisjoint(hash\_te) and common\_relpaths==set()} & Substring duplications, flat-dir cache collisions (\textbf{B3}, \textbf{B8}). \\
+G3 Phys. & $\mathcal{I}_3$ & \texttt{assert max(abs(t\_i-t\_j))==0 and feats.std(0).min()>1e-6}; circular unit test & $2\times$ speed, async pairing, seam bias, dead cols (\textbf{B5}--\textbf{B7}). \\
+G4 Arch. & $\mathcal{I}_4$ & \texttt{assert jac\_rank(ae.forward)<=d\_lat and is\_causal(window\_fn)} & Linear \texttt{skip\_proj} bypass, acausal rank leak (\textbf{B9}). \\
+G5 State & $\mathcal{I}_5$ & \texttt{res=m.load\_state\_dict(sd,strict=True); assert not res.missing\_keys}; read-only run dir & Random-weight demos, schedule overwrites, stale JSON (\textbf{B10}, \textbf{B14}, \textbf{B15}, \textbf{B18}). \\
+G6 Stat. & $\mathcal{I}_6$ & \texttt{assert p/n\_tr<=0.25 or lam>0}; nested CV; assert \texttt{not bn.training} in MC & Double descent, \texttt{va\_i} ES, in-sample SHAP, BN-train MC (\textbf{B11}--\textbf{B13}, \textbf{B16}). \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+To answer unambiguously whether aligned weather representations improve highway risk stratification, Table~\ref{tab:ablation_2x2} specifies a matched $2\times 2$ factorial ablation over identical blocked chronological splits, reporting both primary acceptance gates and the minimum required sample size $N^*$ per contrast (from Theorem~6). On a single Tesla~T4 GPU, re-extracting CUHK Avenue flow at stride~$1$, removing \texttt{skip\_proj}, masking $t=0$ WSDOT splice frames, and running five-seed \texttt{TempTransAE} training completes in under $20$ minutes. However, powering the pure weather-addition contrast ($\mathrm{A2}-\mathrm{A1}$) requires expanding WSDOT beyond the $2004$ single-camera archive toward multi-site, multi-season DOT feeds (e.g., $\ge 700$--$2{,}200$ clips spanning daylight, dusk, rain, fog, and snow with independent human crash/stall annotations), replacing heuristic pseudo-tiers with verifiable incident outcomes, and pairing every published benchmark with official pixel/frame masks such as Avenue \texttt{.mat}~\cite{lu2013}, DoTA~\cite{yao2023dota}, or UBnormal~\cite{acsintoae2022}.
+
+\begin{table*}[!t]
+\centering
+\caption{Matched Zero-Leakage $2\times 2$ Factorial Ablation Protocol Over Identical Blocked Chronological Splits}
+\label{tab:ablation_2x2}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}C{0.70cm}L{2.95cm}L{1.90cm}L{2.25cm}C{1.35cm}Y@{}}
+\toprule
+Arm & Feature Space ($p/n_{\mathrm{tr}}\le 0.25$) & Head & Loss / Calib. & Min. $N^*$ & Primary Contrast and Acceptance Gate \\
+\midrule
+A1 & Base flow+traj+temp ($k\le 40$, in-fold) & Nominal Softmax & Unweighted CE & $637$ (vs. fl.) & Acc., Macro-F1, $\kappa_q$, $\mathrm{MAE}_{\mathrm{ord}}$, $\mathrm{MSE}_{\mathrm{ord}}$, $J_{\ge 2}$, ECE. \\
+A2 & Base + aligned weather ($\le 8$ probs/ent.) & Nominal Softmax & Unweighted CE & $2{,}159$ ($+3$\,pp) & Pure feature delta ($\mathrm{A2}-\mathrm{A1}$) via cluster bootstrap. \\
+A3 & Base flow+traj+temp ($k\le 40$, in-fold) & CORAL~\cite{cao2020} & $3$ binary logits + Temp. & $637$ & Pure ordinal delta ($\mathrm{A3}-\mathrm{A1}$); require lower $J_{\ge 2}$, $\mathrm{FDR}_3$. \\
+A4 & Base + aligned weather ($\le 8$ probs/ent.) & CORAL~\cite{cao2020} & $3$ binary logits + Temp. & $2{,}159$ & Interaction $(\mathrm{A4}-\mathrm{A3})-(\mathrm{A2}-\mathrm{A1})$; reject if 95\% CI spans $0$. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+For operational deployment by transportation agencies, three additional guardrails are mandatory: (i)~separate weather-acquisition validation using matched-camera clear/adverse pairs modeled on ACDC~\cite{sakaridis2021acdc} rather than cross-corpus dashcam splicing; (ii)~strict human-in-the-loop alerting calibrated for target precision-recall operating points~\cite{saito2015} rather than inverse-prior Macro-F1, keeping false-discovery rates manageable for Traffic Management Center operators; and (iii)~immutable container builds with pinned lockfiles, read-only model registries, and SHA-256 checksums verified at inference startup.
+
+\begin{table*}[!t]
+\centering
+\caption{Notebook Reproducibility Crosswalk: Scientific Stages to Exact Source Cell Indices}
+\label{tab:crosswalk}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}L{1.02cm}L{2.40cm}L{1.66cm}L{4.20cm}Y@{}}
+\toprule
+Cells & Scientific Stage & Runtime / Time & Key Artifact(s) & Execution-Lineage and Audit Notes \\
+\midrule
+000--023 & Setup \& BDD100K unpack & CPU & \texttt{data/bdd100k/} & Cell~010 printed credential inline (redacted); 136,000 imgs, 0 vids; 10,000 val unpacked. \\
+024--057 & Early prototype \& pseudo-ts & CPU (7m29s+) & In-memory arrays & Unsorted \texttt{os.listdir} vs. sorted plot; $+\text{blur\_score}$ flip; \texttt{<U1} trunc.; windowing on stills. \\
+062--074 & DAWN proto \& fake flow & CPU & \texttt{simulated\_traffic\_video.mp4} & First 500 DAWN imgs; \texttt{complex\_risk=0}; flow on unrelated stills ($297$ pairs). \\
+075--078 & Env, Ped2, I-5, RainSnow & Tesla T4 & \texttt{highway\_traffic/} & \texttt{sklearn==1.3.2} conflict; Ped2 \& RainSnow HTTP~403 printed ``ready''; I-5 $254$ clips. \\
+079 & Naive DAWN ingestion & CPU & \texttt{dawn\_organized/} & \texttt{storm=691} duplicated $1{,}027\to 1{,}682$; YOLO \texttt{.txt} labels ignored. \\
+080 & Weather CNN v1 & T4 ($315.2$\,s) & \texttt{weather\_efficientnet\_b0.pth} & 9$\to$5 prefix map ($1{,}027$); best val $0.8447$; \texttt{ColorJitter}; pre-ReLU 128D. \\
+081 & YOLOv8s detection & Cached \texttt{.npy} & \texttt{yolo\_video\_stats.json} & Loaded cache; $112{,}985$ dets; \texttt{avg\_v.max()=19} logging bug. \\
+083 & CUHK Avenue setup & CPU & \texttt{avenue/} & $16$ tr ($15{,}328$\,f), $21$ te ($15{,}324$\,f), $21$ \texttt{.mat} masks unused. \\
+084 & Tracking \& $25\mathrm{D}$ feats & CPU ($171.2$\,s) & \texttt{tracking\_stats.json} & $7{,}116$ tracks; async $p_i[k]-p_j[k]$ (L182); $2\times$ speed; missing $\Delta t$; no Kalman. \\
+085 & Highway flow $20\mathrm{D}$ & CPU ($249.0$\,s) & \texttt{flow\_features\_20d.npy} & Stride $2$, max $300$; \texttt{uniformity}$\equiv 0$; arithmetic angle mean (L136). \\
+086 & Avenue flow $20\mathrm{D}$ (flat) & CPU ($240.6$\,s) & \texttt{avenue\_flow/} & Flat-dir collision copied tr \texttt{01..16} into te \texttt{01..16} ($76.2\%$ dup.); 0/10 $t$-tests sig. \\
+087 & Phase 5 Ensemble v1 & CPU & In-memory/plots & PCA $45\to 2, 20\to 4$ (tr+te leak); overcomplete AE exploded; AUC $0.500$, F1 $0.724$. \\
+088 & Phase 5 Ensemble v2 & CPU & \texttt{avenue\_flow\_24d} (orphan) & Orphan $24\mathrm{D}$; \texttt{skip\_proj} bypass; skip-AE $1.000$ ($309\times$); source trunc. L983. \\
+089 & Phase 6 TempAE (OC) & CPU ($1{,}223.5$\,s) & Overwritten & \texttt{OneCycleLR}: HW $0.0090$, AV $0.0456$; AUC $0.9643$ (Comb. $0.8899$); acausal $8\mathrm{D}$. \\
+090 & Phase 6 TempAE (Cos) & CPU ($1{,}303.5$\,s) & \texttt{temp\_trans\_*.pth} & \texttt{CosineLR} overwrote Cell~089; HW $0.0310$, AV $0.0642$; AUC $0.7946$ (Comb. $0.8065$). \\
+091 & Risk Stack v4 ($82\mathrm{D}$) & CPU & \texttt{hw\_risk\_labels\_final.npy} & Loaded Cell~090 ($0.8065$); pre-CV scaler; BN-train MC ($5{\times}10=50$, logged $30$); transfer F1 $0.750$. \\
+092 & XAI $82\mathrm{D}$ & CPU & \texttt{plot\_shap\_explainability.png} & $R^2_{\mathrm{CV}}=0.4607$; Flow $1.565\%/\mathrm{d}$; GradCAM skipped (wrong file \texttt{best.pth}). \\
+093 & Integration Demo v2 & CPU & Console/plots & Missing \texttt{pos\_decoder} error; printed stale JSON $0.9600/0.9300$; \texttt{Tracks: 0}. \\
+094--096 & Live Demo v1 & CPU & Demo frames & \texttt{strict=False} rand. wts; MSE $2.50/1.16$; both CRIT yet ``YES'' via $R_a>R_n$. \\
+097 & Weather v2 + GradCAM++ & CPU ($\sim 83$\,min) & \texttt{weather\_v2\_*.npy} & BDD UUID filter $1{,}681/1{,}681$; Acc $0.8828$; HW $94.9\%$ rain; Double inv. wts; EMA no BN; \texttt{p50\_c=0.2} fallback ($\times 1.044$). \\
+098 & $211\mathrm{D}$ Fusion \& SHAP & CPU & \texttt{final\_report\_corrected.json} & $p/n_{\mathrm{tr}}=1.039$; CB=LGB; \texttt{MLPClassifier} ($n_{\mathrm{tr}}{\approx}172$); \texttt{va\_i} ES; $R^2_{\mathrm{tr}}=0.996$. \\
+099 & Avenue Eval Fix-v2 & CPU & \texttt{avenue\_video\_scores.npy} & \texttt{mx=256} mismatch $\to$ rand. wts; stride $2{:}1$; coincidental $0.8065$ ($271/336$). \\
+100 & HTML Dashboard & CPU & HTML report & Hardcoded fallbacks; mislabeled Avenue $0.9643$ as ``Highway Temporal AUC.'' \\
+101--102 & Live Demo v2 final & CPU & Demo overlays & \texttt{strict=False} rand. wts; \texttt{SR 516} splice at $t=0$; both CRIT; floor sum $97\%$. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Conclusion}
+
+Auditing an executed multimodal ITS pipeline through formal invariants, algebraic bounds, controlled simulations, and verbatim code inspection transforms noisy benchmark claims into durable methodological science. Seemingly minor engineering shortcuts---UUID filename regexes, double-inverse class weights, hardcoded empty-group fallbacks, flat cache directories, linear skip projections, silent checkpoint overwrites, \texttt{strict=False} deserialization, estimator-confounded ablations, internal validation shrinkage, and in-sample explainers---reliably synthesize impressive headline metrics while leaving generalization degraded, ordinal error worse than constant prediction, and false-discovery rates unacceptable for operational safety. Across all $103$ audited cells, genuine signal survives inside dense Eulerian optical-flow jerk and instability dynamics, properly scheduled \texttt{OneCycleLR} temporal autoencoders, and conservative cross-domain thresholding. Realizing that signal dependably demands the verifiable architecture codified here: metadata-clean curation, timestamp-aligned Kalman tracking, strictly rank-contracting bottlenecks, immutable lineage, nested blocked splits regularized past the interpolation spike, official mask-based frame scoring, CORAL ordinal heads, adequate benchmark power ($N^*\ge 175$--$2{,}159$ clips), and automated CI assertions executing on every commit.
+
+\appendix[Notebook Reproducibility Crosswalk, Software Conflict DAG, and Computational Footprint]
+
+Table~\ref{tab:crosswalk} maps every experimental stage and defect analyzed in Sections~III--VII to its exact cell index, runtime device, serialized artifact, and lineage note inside \texttt{Weather\_Anomaly\_Traffic\_Analysis (2).ipynb} (SHA-256: \texttt{aa8d5633\allowbreak 9d112413\allowbreak e1e04958\allowbreak fa726863\allowbreak b1d65fe2\allowbreak 6749d2ec\allowbreak d90a70e2\allowbreak cec9e282}; $31{,}292{,}082$ bytes; $103$ cells, $0$ stored \texttt{execution\_count} fields, $0$ formal error outputs). Two conflicting dependency chains were logged during installation: (i)~pinning \texttt{scikit-learn==1.3.2} alongside \texttt{hdbscan 0.8.41}, \texttt{umap-learn 0.5.11}, and \texttt{libpysal 4.14.1} (requiring $\ge 1.4/1.6$); and (ii)~\texttt{numpy 1.26.4} alongside \texttt{shap 0.50.0}, \texttt{opencv 4.13.0}, and \texttt{jax 0.7.2} (declaring $\ge 2.0$). Total logged heavy training exceeded $2.5$ hours ($315.2$\,s GPU weather~v1, $\approx 5{,}000$\,s CPU weather~v2, $171.2$\,s tracking, $489.6$\,s flow, $2{,}527.0$\,s temporal AEs). A hash-verified lockfile (\texttt{requirements.lock}) plus containerization eliminates replay drift. All Cell~010 API credentials remain redacted.
+
+
+\FloatBarrier
+\begin{thebibliography}{75}
+\fontsize{7.3}{8.2}\selectfont
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{chan2005}
+A.~B. Chan and N.~Vasconcelos, ``Probabilistic kernels for the classification of auto-regressive visual processes,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, San Diego, CA, USA, 2005, pp. 846--851.
+
+\bibitem{chan2005ivs}
+A.~B. Chan and N.~Vasconcelos, ``Classification and retrieval of traffic video using auto-regressive stochastic processes,'' in \emph{Proc. IEEE Intell. Vehicles Symp. (IVS)}, Las Vegas, NV, USA, 2005, pp. 771--776.
+
+\bibitem{chan2008}
+A.~B. Chan and N.~Vasconcelos, ``Modeling, clustering, and segmenting video with mixtures of dynamic textures,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~30, no.~5, pp. 909--926, May 2008.
+
+\bibitem{lu2013}
+C.~Lu, J.~Shi, and J.~Jia, ``Abnormal event detection at 150 {FPS} in {MATLAB},'' in \emph{Proc. IEEE Int. Conf. Comput. Vis. (ICCV)}, Sydney, Australia, 2013, pp. 2720--2727.
+
+\bibitem{hasan2016}
+M.~Hasan, J.~Choi, J.~Neumann, A.~K. Roy-Chowdhury, and L.~S. Davis, ``Learning temporal regularity in video sequences,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, Las Vegas, NV, USA, 2016, pp. 733--742.
+
+\bibitem{liu2018}
+W.~Liu, W.~Luo, D.~Lian, and S.~Gao, ``Future frame prediction for anomaly detection---{A} new baseline,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, Salt Lake City, UT, USA, 2018, pp. 6536--6545.
+
+\bibitem{sultani2018}
+W.~Sultani, C.~Chen, and M.~Shah, ``Real-world anomaly detection in surveillance videos,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, Salt Lake City, UT, USA, 2018, pp. 6479--6488.
+
+\bibitem{gong2019}
+D.~Gong \emph{et~al.}, ``Memorizing normality to detect anomaly: Memory-augmented deep autoencoder for unsupervised anomaly detection,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, Seoul, South Korea, 2019, pp. 1705--1714.
+
+\bibitem{ando2022}
+S.~Ando and T.~Kindo, ``Direct imaging of stabilized optical flow and possible anomalies from moving vehicle,'' \emph{IEEE Trans. Intell. Transp. Syst.}, vol.~23, no.~12, pp. 24044--24056, Dec. 2022.
+
+\bibitem{zhou2023}
+W.~Zhou, L.~Wen, Y.~Zhan, and C.~Wang, ``An appearance-motion network for vision-based crash detection: Improving the accuracy in congested traffic,'' \emph{IEEE Trans. Intell. Transp. Syst.}, vol.~24, no.~12, pp. 13742--13755, Dec. 2023.
+
+\bibitem{ji2024}
+Z.~Ji, W.~Lv, J.~Hu, Y.~Jin, Z.~Qiu, and J.~Huang, ``Dual-stream anomaly detection network for real-world traffic scenarios,'' \emph{IEEE Trans. Intell. Transp. Syst.}, vol.~25, no.~12, pp. 20779--20792, Dec. 2024.
+
+\bibitem{kenk2020}
+M.~A. Kenk and M.~Hassaballah, ``{DAWN}: Vehicle detection in adverse weather nature dataset,'' \emph{arXiv preprint arXiv:2008.05402}, 2020.
+
+\bibitem{hassaballah2021}
+M.~Hassaballah, M.~A. Kenk, K.~Muhammad, and S.~Minaee, ``Vehicle detection and tracking in adverse weather using a deep learning framework,'' \emph{IEEE Trans. Intell. Transp. Syst.}, vol.~22, no.~7, pp. 4230--4242, Jul. 2021.
+
+\bibitem{yu2020}
+F.~Yu \emph{et~al.}, ``{BDD100K}: A diverse driving dataset for heterogeneous multitask learning,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, Seattle, WA, USA, 2020, pp. 2636--2645.
+
+\bibitem{shimodaira2000}
+H.~Shimodaira, ``Improving predictive inference under covariate shift by weighting the log-likelihood function,'' \emph{J. Statist. Plann. Inference}, vol.~90, no.~2, pp. 227--244, Oct. 2000.
+
+\bibitem{bendavid2010}
+S.~Ben-David, J.~Blitzer, K.~Crammer, A.~Kulesza, F.~Pereira, and J.~W. Vaughan, ``A theory of learning from different domains,'' \emph{Mach. Learn.}, vol.~79, no.~1--2, pp. 151--175, May 2010.
+
+\bibitem{geirhos2020}
+R.~Geirhos \emph{et~al.}, ``Shortcut learning in deep neural networks,'' \emph{Nature Mach. Intell.}, vol.~2, no.~11, pp. 665--673, Nov. 2020.
+
+\bibitem{kapoor2023}
+S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \emph{Patterns}, vol.~4, no.~9, p. 100804, Sep. 2023.
+
+\bibitem{belkin2019}
+M.~Belkin, D.~Hsu, S.~Ma, and S.~Mandal, ``Reconciling modern machine-learning practice and the classical bias--variance trade-off,'' \emph{Proc. Nat. Acad. Sci. (PNAS)}, vol.~116, no.~32, pp. 15849--15854, Aug. 2019.
+
+\bibitem{cao2020}
+W.~Cao, V.~Mirjalili, and S.~Raschka, ``Rank consistent ordinal regression for neural networks with application to age estimation,'' \emph{Pattern Recognit. Lett.}, vol.~140, pp. 325--331, Dec. 2020.
+
+\bibitem{gal2016}
+Y.~Gal and Z.~Ghahramani, ``Dropout as a {Bayesian} approximation: Representing model uncertainty in deep learning,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, New York, NY, USA, 2016, pp. 1050--1059.
+
+\bibitem{guo2017}
+C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger, ``On calibration of modern neural networks,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, Sydney, Australia, 2017, pp. 1321--1330.
+
+\bibitem{hanley1982}
+J.~A. Hanley and B.~J. McNeil, ``The meaning and use of the area under a receiver operating characteristic ({ROC}) curve,'' \emph{Radiology}, vol.~143, no.~1, pp. 29--36, Apr. 1982.
+
+\bibitem{delong1988}
+E.~R. DeLong, D.~M. DeLong, and D.~L. Clarke-Pearson, ``Comparing the areas under two or more correlated receiver operating characteristic curves: A nonparametric approach,'' \emph{Biometrics}, vol.~44, no.~3, pp. 837--845, Sep. 1988.
+
+\bibitem{lundberg2020}
+S.~M. Lundberg \emph{et~al.}, ``From local explanations to global understanding with explainable {AI} for trees,'' \emph{Nature Mach. Intell.}, vol.~2, no.~1, pp. 56--67, Jan. 2020.
+
+\bibitem{tan2019}
+M.~Tan and Q.~V. Le, ``{EfficientNet}: Rethinking model scaling for convolutional neural networks,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, Long Beach, CA, USA, 2019, pp. 6105--6114.
+
+\bibitem{zhang2018mixup}
+H.~Zhang, M.~Ciss{\'e}, Y.~N. Dauphin, and D.~Lopez-Paz, ``mixup: Beyond empirical risk minimization,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2018.
+
+\bibitem{yun2019cutmix}
+S.~Yun, D.~Han, S.~J. Oh, S.~Chun, J.~Choe, and Y.~Yoo, ``{CutMix}: Regularization strategy to train strong classifiers with localizable features,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, Seoul, South Korea, 2019, pp. 6023--6032.
+
+\bibitem{jocher2023}
+G.~Jocher, A.~Chaurasia, and J.~Qiu, ``Ultralytics {YOLOv8},'' 2023. [Online]. Available: \url{https://github.com/ultralytics/ultralytics}
+
+\bibitem{kuhn1955}
+H.~W. Kuhn, ``The {Hungarian} method for the assignment problem,'' \emph{Naval Res. Logistics Quart.}, vol.~2, no.~1--2, pp. 83--97, Mar. 1955.
+
+\bibitem{bewley2016}
+A.~Bewley, Z.~Ge, L.~Ott, F.~Ramos, and B.~Upcroft, ``Simple online and realtime tracking,'' in \emph{Proc. IEEE Int. Conf. Image Process. (ICIP)}, Phoenix, AZ, USA, 2016, pp. 3464--3468.
+
+\bibitem{wojke2017}
+N.~Wojke, A.~Bewley, and D.~Paulus, ``Simple online and realtime tracking with a deep association metric,'' in \emph{Proc. IEEE Int. Conf. Image Process. (ICIP)}, Beijing, China, 2017, pp. 3645--3649.
+
+\bibitem{farneback2003}
+G.~Farneb{\"a}ck, ``Two-frame motion estimation based on polynomial expansion,'' in \emph{Proc. Scandinavian Conf. Image Anal. (SCIA)}, ser. LNCS, vol.~2749, 2003, pp. 363--370.
+
+\bibitem{mardia2000}
+K.~V. Mardia and P.~E. Jupp, \emph{Directional Statistics}. Chichester, U.K.: John Wiley \& Sons, 2000.
+
+\bibitem{vaswani2017}
+A.~Vaswani \emph{et~al.}, ``Attention is all you need,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~30, 2017, pp. 5998--6008.
+
+\bibitem{smith2019onecycle}
+L.~N. Smith and N.~Topin, ``Super-convergence: Very fast training of neural networks using large learning rates,'' in \emph{Proc. SPIE Conf. Artif. Intell. Mach. Learn. Multi-Domain Oper.}, vol.~11006, 2019.
+
+\bibitem{ke2017}
+G.~Ke \emph{et~al.}, ``{LightGBM}: A highly efficient gradient boosting decision tree,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~30, 2017, pp. 3146--3154.
+
+\bibitem{prokhorenkova2018}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V. Dorogush, and A.~Gulin, ``{CatBoost}: Unbiased boosting with categorical features,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~31, 2018, pp. 6638--6648.
+
+\bibitem{wolpert1992}
+D.~H. Wolpert, ``Stacked generalization,'' \emph{Neural Netw.}, vol.~5, no.~2, pp. 241--259, 1992.
+
+\bibitem{liu2008}
+F.~T. Liu, K.~M. Ting, and Z.-H. Zhou, ``Isolation forest,'' in \emph{Proc. IEEE Int. Conf. Data Mining (ICDM)}, Pisa, Italy, 2008, pp. 413--422.
+
+\bibitem{breunig2000}
+M.~M. Breunig, H.-P. Kriegel, R.~T. Ng, and J.~Sander, ``{LOF}: Identifying density-based local outliers,'' in \emph{Proc. ACM SIGMOD Int. Conf. Manage. Data}, Dallas, TX, USA, 2000, pp. 93--104.
+
+\bibitem{wilson1927}
+E.~B. Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{J. Amer. Statist. Assoc.}, vol.~22, no.~158, pp. 209--212, Jun. 1927.
+
+\bibitem{cohen1960}
+J.~Cohen, ``A coefficient of agreement for nominal scales,'' \emph{Educ. Psychol. Meas.}, vol.~20, no.~1, pp. 37--46, Apr. 1960.
+
+\bibitem{gorodkin2004}
+J.~Gorodkin, ``Comparing two {$K$}-category assignments by a {$K$}-category correlation coefficient,'' \emph{Comput. Biol. Chem.}, vol.~28, no.~5--6, pp. 367--374, Dec. 2004.
+
+\bibitem{yao2023dota}
+Y.~Yao, X.~Wang, M.~Xu, Z.~Pu, Y.~Wang, E.~Atkins, and D.~J. Crandall, ``DoTA: Unsupervised detection of traffic anomaly in driving videos,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~45, no.~1, pp. 444--459, Jan. 2023.
+
+\bibitem{ramachandra2022}
+B.~Ramachandra, M.~J. Jones, and R.~R. Vatsavai, ``A survey of single-scene video anomaly detection,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~44, no.~5, pp. 2293--2312, May 2022.
+
+\bibitem{luo2017srnn}
+W.~Luo, W.~Liu, and S.~Gao, ``A revisit of sparse coding based anomaly detection in stacked RNN framework,'' in \emph{Proc. IEEE Int. Conf. Comput. Vis. (ICCV)}, Venice, Italy, 2017, pp. 341--349.
+
+\bibitem{park2020mnad}
+H.~Park, J.~Noh, and B.~Ham, ``Learning memory-guided normality for anomaly detection,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, Seattle, WA, USA, 2020, pp. 14372--14381.
+
+\bibitem{tian2021rtfm}
+Y.~Tian, G.~Pang, Y.~Chen, R.~Singh, J.~W. Verjans, and G.~Carneiro, ``Weakly-supervised video anomaly detection with robust temporal feature magnitude learning,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, Montreal, QC, Canada, 2021, pp. 4975--4986.
+
+\bibitem{acsintoae2022}
+A.~Acsintoae \emph{et al.}, ``UBnormal: New benchmark for supervised open-set video anomaly detection,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, New Orleans, LA, USA, 2022, pp. 20143--20153.
+
+\bibitem{sakaridis2021acdc}
+C.~Sakaridis, D.~Dai, and L.~Van Gool, ``ACDC: The adverse conditions dataset with correspondences for semantic driving scene understanding,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, Montreal, QC, Canada, 2021, pp. 10765--10775.
+
+\bibitem{zhang2022bytetrack}
+Y.~Zhang \emph{et al.}, ``ByteTrack: Multi-object tracking by associating every detection box,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, ser. LNCS, vol. 13617, 2022, pp. 1--21.
+
+\bibitem{shi2023corn}
+X.~Shi, W.~Cao, and S.~Raschka, ``Deep neural networks for rank-consistent ordinal regression based on conditional probabilities,'' \emph{Pattern Anal. Appl.}, vol.~26, no.~3, pp. 941--955, 2023.
+
+\bibitem{kapoor2024reforms}
+S.~Kapoor \emph{et al.}, ``REFORMS: Consensus-based recommendations for machine-learning-based science,'' \emph{Sci. Adv.}, vol.~10, no.~18, p. eadk3452, May 2024.
+
+\bibitem{pimentel2019}
+J.~F. Pimentel, L.~Murta, V.~Braganholo, and J.~Freire, ``A large-scale study about quality and reproducibility of Jupyter notebooks,'' in \emph{Proc. IEEE/ACM 16th Int. Conf. Mining Softw. Repositories (MSR)}, Montreal, QC, Canada, 2019, pp. 507--517.
+
+\bibitem{chattopadhyay2020chi}
+S.~Chattopadhyay, I.~Prasad, A.~Z. Henley, A.~Sarma, and T.~Barik, ``What's wrong with computational notebooks? Pain points, needs, and design opportunities,'' in \emph{Proc. ACM CHI Conf. Human Factors Comput. Syst.}, Honolulu, HI, USA, 2020, pp. 1--12.
+
+\bibitem{sculley2015}
+D.~Sculley \emph{et al.}, ``Hidden technical debt in machine learning systems,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~28, 2015, pp. 2503--2511.
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman, ``Leakage in data mining: Formulation, detection, and avoidance,'' \emph{ACM Trans. Knowl. Discov. Data}, vol.~6, no.~4, pp. 15:1--15:21, Dec. 2012.
+
+\bibitem{varma2006}
+S.~Varma and R.~Simon, ``Bias in error estimation when using cross-validation for model selection,'' \emph{BMC Bioinf.}, vol.~7, no.~1, p.~91, Feb. 2006.
+
+\bibitem{cawley2010}
+G.~C. Cawley and N.~L.~C. Talbot, ``On over-fitting in model selection and subsequent selection bias in performance evaluation,'' \emph{J. Mach. Learn. Res.}, vol.~11, pp. 2079--2107, Jul. 2010.
+
+\bibitem{oakdenrayner2020}
+L.~Oakden-Rayner, J.~Dunnmon, G.~Carneiro, and C.~R\'e, ``Hidden stratification causes clinically meaningful failures in machine learning for medical imaging,'' in \emph{Proc. ACM Conf. Health, Inference, Learn. (CHIL)}, Toronto, ON, Canada, 2020, pp. 151--159.
+
+\bibitem{pineau2021}
+J.~Pineau \emph{et al.}, ``Improving reproducibility in machine learning research (A report from the NeurIPS 2019 Reproducibility Program),'' \emph{J. Mach. Learn. Res.}, vol.~22, no.~164, pp. 1--20, 2021.
+
+\bibitem{button2013}
+K.~S. Button \emph{et al.}, ``Power failure: Why small sample size undermines the reliability of neuroscience,'' \emph{Nat. Rev. Neurosci.}, vol.~14, no.~5, pp. 365--376, May 2013.
+
+\bibitem{chicco2020}
+D.~Chicco and G.~Jurman, ``The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation,'' \emph{BMC Genomics}, vol.~21, no.~1, p.~6, Jan. 2020.
+
+\bibitem{hastie2022}
+T.~Hastie, A.~Montanari, S.~Rosset, and R.~J. Tibshirani, ``Surprises in high-dimensional ridgeless least squares interpolation,'' \emph{Ann. Statist.}, vol.~50, no.~2, pp. 949--986, Apr. 2022.
+
+\bibitem{adebayo2018}
+J.~Adebayo, J.~Gilmer, M.~Muelly, I.~Goodfellow, M.~Hardt, and B.~Kim, ``Sanity checks for saliency maps,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~31, 2018, pp. 9525--9536.
+
+\bibitem{chattopadhay2018}
+A.~Chattopadhay, A.~Sarkar, P.~Howlader, and V.~N. Balasubramanian, ``Grad-CAM++: Generalized gradient-based visual explanations for deep convolutional networks,'' in \emph{Proc. IEEE Winter Conf. Appl. Comput. Vis. (WACV)}, Lake Tahoe, NV, USA, 2018, pp. 839--847.
+
+\bibitem{saito2015}
+T.~Saito and M.~Rehmsmeier, ``The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets,'' \emph{PLoS ONE}, vol.~10, no.~3, p. e0118432, Mar. 2015.
+
+\bibitem{fleiss1973}
+J.~L. Fleiss and J.~Cohen, ``The equivalence of weighted kappa and the intraclass correlation coefficient as measures of reliability,'' \emph{Educ. Psychol. Meas.}, vol.~33, no.~3, pp. 613--619, Oct. 1973.
+
+\bibitem{clopper1934}
+C.~J. Clopper and E.~S. Pearson, ``The use of confidence or fiducial limits illustrated in the case of the binomial,'' \emph{Biometrika}, vol.~26, no.~4, pp. 404--413, Dec. 1934.
+
+\bibitem{kish1965}
+L.~Kish, \emph{Survey Sampling}. New York, NY, USA: Wiley, 1965.
+
+\bibitem{loshchilov2017}
+I.~Loshchilov and F.~Hutter, ``SGDR: Stochastic gradient descent with warm restarts,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, Toulon, France, 2017.
+
+\bibitem{ba2016ln}
+J.~L. Ba, J.~R. Kiros, and G.~E. Hinton, ``Layer normalization,'' \emph{arXiv preprint arXiv:1607.06450}, 2016.
+
+\bibitem{lipton2019}
+Z.~C. Lipton and J.~Steinhardt, ``Troubling trends in machine learning scholarship,'' \emph{ACM Queue}, vol.~17, no.~1, 2019.
+
+\bibitem{obuchowski1997}
+N.~A. Obuchowski and D.~K. McClish, ``Sample size determination for diagnostic accuracy studies involving binormal ROC curve indices,'' \emph{Statist. Med.}, vol.~16, no.~13, pp. 1529--1542, Jul. 1997.
+
+\end{thebibliography}
+
+\end{document}

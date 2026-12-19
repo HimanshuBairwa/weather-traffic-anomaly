@@ -1,0 +1,7 @@
+Dataset,Canonical Reference,Recording Scope,Published Standard / GT,Analytical Compatibility Note
+Highway Traffic (WSDOT),Chan & Vasconcelos (CVPR/IVS 2005),"Aug 5–6, 2004; 254 I-5 clips","Manual GT: Light(165), Med(45), Heavy(44)",Summer dates falsify 13 predicted Snow clips; GT unused in C91/98
+CUHK Avenue,Lu et al. (ICCV 2013),37 clips (16 tr / 21 te),Frame-level .mat pixel masks (21 test),T1/U4–U6 evaluate train-vs-test vid ROC; F2 ignores .mat masks
+CUHK Avenue,Liu et al. (CVPR 2018),Future Frame Prediction,85.1% frame-level AUC,Distinct evaluation granularity vs. N=37 clip-level AUC
+CUHK Avenue,Gong et al. (ICCV 2019 MemAE),Memory-Augmented AE,83.3% frame-level AUC,Memory addressing prevents identity bypass observed in U6
+DAWN Adverse Weather,Kenk & Hassaballah (2020),"1,027 scenes (4 adverse)",Vehicle detection mAP benchmark,Repurposed with BDD100K 'clear' for 5-class classification
+BDD100K Diverse Driving,Yu et al. (CVPR 2020),100K driving scenes,Unconstrained day/night dashcam,Nighttime 'clear' samples caused daytime I-5 covariate shift

@@ -1,0 +1,11 @@
+Extraction Module,Kinematic Descriptor,Mean ± SD / Summary,"Percentiles, Range & Physical Notes"
+YOLOv8s Object Detection,Mean Vehicles / Frame,8.5 ± 5.4,"P25=4.2, P50=8.0, P75=13.4, P95=17.5, Max=19"
+YOLOv8s Object Detection,Total Detected Instances,"112,985 total","Car 90,431 (80.0%), Truck 17,862 (15.8%), Bus 4,546 (4.0%)"
+Hungarian Centroid Tracker,Extracted Trajectories,"7,116 (28.0/vid)","Mean length 13.8 frames, Max 53 frames"
+Hungarian Centroid Tracker,Normalized Speed (at fps),P50 = 0.217,P95 = 0.335 (note 2x scale from skip=2 sampling)
+Farneback Optical Flow,Mean Flow Magnitude,1.3578 ± 0.4472,"Range [0.2008, 2.7385]"
+Farneback Optical Flow,Flow Instability (|Δmag|),0.2853 ± 0.1348,"Range [0.0470, 0.7216]"
+Farneback Optical Flow,Flow Jerk (|Δ²mag|),0.2450 ± 0.1169,"Range [0.0339, 0.5666]"
+Farneback Optical Flow,Direction Consistency (R),0.9852 ± 0.0196,"Range [0.8254, 0.9973]"
+Farneback Optical Flow,Direction Entropy (bits),1.7192 ± 0.4391,"Range [0.8905, 3.2147]"
+Farneback Optical Flow,Flow Uniformity (clipped),0.0000 ± 0.0000,Saturated at 0: full-frame spatial_std (2.7812) > mean (1.3578)

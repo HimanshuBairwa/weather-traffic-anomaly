@@ -1,0 +1,6 @@
+Dataset,Canonical Source,Volume,Resolution / Composition,Analytical Role
+Highway Traffic (WSDOT),Chan & Vasconcelos (2005),254 .avi clips,"320x240, 10 fps (I-5 Seattle)","Primary detection, tracking, flow, risk & SHAP"
+CUHK Avenue,Lu et al. (ICCV 2013),37 .avi (16 tr / 21 te),"30,652 frames + 21 .mat GT masks",Zero-shot cross-domain anomaly validation
+DAWN,Kenk & Hassaballah (2020),"1,027 .jpg (dedup.)","Fog(300), Sand(323), Snow(204), Rain(200)",Adverse weather classifier training (EfficientNet-B0)
+BDD100K (Val),Yu et al. (CVPR 2020),"10,000 val (252 sampled)",Dashcam day/night (7.61 GB zip),Prototype EDA (500 imgs) & 'clear' baseline (252 imgs)
+UCSD Ped2 / AAU,Kaggle Mirrors,Unavailable (HTTP 403),—,Excluded prior to feature extraction

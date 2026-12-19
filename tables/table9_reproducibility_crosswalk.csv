@@ -1,0 +1,8 @@
+Manuscript Section,Model / Experimental Series,Primary Output Analyzed,Source Notebook Cells
+Sec. III.D / IV.A,P2 Baseline vs. Snapshot Ensemble (DAWN+BDD),Weather classification & domain shift,"Cells 79–80, 97"
+Sec. IV.B,YOLOv8s + CentroidTracker + Farneback Flow,"112,985 dets, 7,116 tracks, 20D/24D flow","Cells 81, 84–86"
+Sec. IV.C / V.1,Unsupervised Suite (U1–U6: Z/IF/LOF/SkipAE),CUHK Avenue video-level ROC progression,Cells 87–88
+Sec. IV.C,Temporal Transformer AE (T1 OneCycle vs. T2 Cosine),Sequence latent extraction & Ave ROC,Cells 89–90
+Sec. IV.D / V.2,Risk Stackers (R1 82D Unbal vs. R2/R3 Balanced),"Confusion, ordinal MAE/κ_q & MC Dropout","Cells 91, 98"
+Sec. IV.E,Cross-Validated TreeSHAP vs. Fold-0 Multi-Class,Global/local factor attribution & R² audit,"Cells 92, 98"
+Sec. V.2,Window Fallback (F1/F2) & Live Runtime Demo,PosEnc shape mismatch & heuristic drift,"Cells 93–96, 99, 101–102"

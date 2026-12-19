@@ -1,0 +1,9 @@
+Regime,Learner,Feature Set,Accuracy,Macro-F1,Cohen κ,Empirical Behavior & Diagnostics
+R1 (Unbalanced 82D),LightGBM (5-Fold CV),82D Base,0.6063,—,—,Pseudo-tiers: 152 / 64 / 25 / 13
+R1 (Unbalanced 82D),CatBoost (5-Fold CV),82D Base,0.6142,—,—,Highest individual unweighted accuracy
+R1 (Unbalanced 82D),MC Dropout MLP (30x),82D Base,0.5748,—,—,Mean predictive entropy 1.0616 ± 0.2284 nats
+R1 (Unbalanced 82D),Logistic Meta-Stacker,82D Base,0.6378,—,—,"HIGH Recall = 0.00, CRITICAL Recall = 0.00"
+R2 (Balanced 82D),LightGBM Ablation Baseline,82D Base,0.5669,0.3504,0.2499,Weather-excluded balanced baseline on adjusted tiers (137/72/30/15)
+R3 (Balanced 211D),LightGBM,211D Fused,0.5945,0.3728,0.2979,CatBoost absent during run (copied LGB OOF probabilities)
+R3 (Balanced 211D),MLP (Early-Stopping),211D Fused,0.5669,0.3226,0.2111,"Hidden (128, 64, 32), Adam"
+R3 (Balanced 211D),Logistic Meta-Stacker,211D Fused,0.5472,0.4155,0.3160,"ΔMacro-F1 = +0.0651, Δκ = +0.0661, ΔAcc = -0.0197; HIGH/CRIT R = 0.400"

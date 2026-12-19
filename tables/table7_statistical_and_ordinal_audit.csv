@@ -1,0 +1,9 @@
+Analytical Domain,Statistical Metric,Observed Estimate,95% Confidence Interval & Structural Interpretation
+Weather 5-Cls Val (N=256),Overall Accuracy & κ,0.8828 / 0.8527,"Acc 95% Wilson CI [0.838, 0.917]; κ SE = 0.0253 (±0.050)"
+Weather 5-Cls Val (N=256),Per-Class MCC & Symmetry,Clear 0.940 | Snow 0.943,Sand 0.906 | Fog 0.743 | Rain 0.734; Fog<->Rain Binomial p = 0.210
+Avenue Threshold Transfer,2x2 Contingency (N=37),Sens 0.714 | Spec 0.750,Fisher OR = 7.50 (p = 0.0081); MCC = 0.460; Youden J = 0.464
+Avenue Benchmark CIs,Hanley–McNeil 95% CI,"T1: [0.905, 1.000]","C2 [0.667, 0.946]; Window F2 (N=5,795) [0.616, 0.646]"
+Risk R1 vs. R3 Ordinal Audit,BalAcc / κ_q / Ord-MAE,R1: 0.330 / 0.365 / 0.465,R3: BalAcc 0.455 | κ_q 0.406 | Ord-MAE 0.724 (+55.9% cost)
+Risk R1 vs. R3 Multi-Tier,Jump Error Rate (|Δy|≥2),R1: 9.1% (23/254),R3: 22.0% (56/254); driven by 23 MED->CRIT jumps (CRIT P = 0.130)
+Skip-AE AV (10D->6D),Parameter / Sample Ratio,"6,352 params / 16 clips","397.0 params/sample; bypass skip_proj alone = 3,466 params (rank 10)"
+211D Modality Efficiency,Mean |SHAP| per Dim,Flow 0.885% | Temp 0.797%,Weather PCA+Adv = 0.374%/dim (48.2%/129D); fold ratio p/n_tr = 1.04

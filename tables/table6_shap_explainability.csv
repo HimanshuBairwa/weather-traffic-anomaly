@@ -1,0 +1,7 @@
+SHAP Evaluation Protocol,Cohort Subset,Flow,Trajectory,Temporal,Det. Meta,Weather PCA
+"Base 82D (5-Fold CV Reg, R²=0.4607)",Global Cohort (N=254),31.3%,17.9%,48.8%,1.9%,—
+Base 82D (5-Fold CV Reg),LOW Risk (n=152),28.7%,19.1%,49.9%,2.3%,—
+Base 82D (5-Fold CV Reg),MEDIUM Risk (n=64),34.3%,16.5%,47.9%,1.3%,—
+Base 82D (5-Fold CV Reg),HIGH Risk (n=25),35.9%,17.4%,44.8%,1.9%,—
+Base 82D (5-Fold CV Reg),CRITICAL Risk (n=13),38.6%,12.3%,47.6%,1.5%,—
+Fused 211D (Fold-0 Clf),Global (Aux. Reg R²=0.9958),17.7%,8.1%,25.5%,0.5%,48.2%
